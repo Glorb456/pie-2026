@@ -189,7 +189,7 @@
 			</div>
 			<div class="card">
 				<h3>Control &amp; sensing</h3>
-				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+				<p>The Raspberry Pi Pico inside the vehicle drives everything that moves. It sends 50 Hz servo-style pulses to four servos and the thruster speed controller. It switches the bilge pump and solenoid valve through two logic-level MOSFETs. It also holds the safety rules and stops the vehicle if commands stop arriving. It gets its commands from the Raspberry Pi over a 10 ft USB cable. That cable also powers it. Sensing is a battery monitor and a leak sensor. The battery monitor is an ADS1115 reading the battery's balance lead. <span class="ph">[CONFIRM: does the final firmware read the battery monitor and leak sensor? In the Pico code we wrote, it does not yet.]</span></p>
 			</div>
 			<div class="card">
 				<h3>Hull &amp; sealing</h3>
@@ -197,11 +197,11 @@
 			</div>
 			<div class="card">
 				<h3>Software</h3>
-				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+				<p>Three small programs pass one line of text along a chain. A Python program on the operator's laptop reads the controller and builds a command line. A Python program on the Raspberry Pi 3B on the buoy relays each line to the Pico. MicroPython firmware on the Pico checks the line and sets the outputs. The Pico sends a status line back along the same path twice a second.</p>
 			</div>
 			<div class="card">
 				<h3>Operator interface</h3>
-				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+				<p>A wired Xbox Series X controller plugs into the laptop. The left stick drives the thruster. The right stick moves the rudders and elevators. The triggers run the valve and pump. The bumpers arm the vehicle or trigger an emergency ascent. The laptop's terminal shows the Pico's live status line.</p>
 			</div>
 		</div>
 	</div>
@@ -272,19 +272,37 @@
 
 			<article class="card decision">
 				<header>
-					<h3>Decision: <span class="ph">e.g., Raspberry Pi 4 + Pico split vs. a single controller</span></h3>
-					<div class="tags"><span class="tag">familiarity</span><span class="tag">availability</span></div>
+					<h3>Decision: a Raspberry Pi plus a Pico, instead of one controller</h3>
+					<div class="tags"><span class="tag">familiarity</span><span class="tag">availability</span><span class="tag">safety</span></div>
 				</header>
 				<div class="opt">
 					<span class="label">Alternative considered</span>
-					<p class="ph">What was the other path?</p>
+					<p>Run everything from the Raspberry Pi alone. It would read the input and also generate the servo and speed-controller signals itself.</p>
 				</div>
 				<div class="opt chosen">
 					<span class="label">What we chose</span>
-					<p class="ph">What you went with.</p>
+					<p>The Pi only relays commands. A Pico in the vehicle makes the servo pulses and switches the pump and valve.</p>
 				</div>
 				<div class="why">
-					<p class="ph">Why.</p>
+					<p>Linux on the Pi is not a real-time system. Timing-critical pulses are better made by a microcontroller. The Pico also fails safe on its own. It is powered over the USB cable, so if the cable is lost it loses power. The MOSFET gates are held low by pull-down resistors, so the pump stays off and the valve stays closed. The speed controller stops when its signal disappears. If the cable stays connected but the commands stop, the firmware does the same after half a second. <span class="ph">[CONFIRM: add the team's own reasons, for example that both boards were already owned. The reasons above are the technical ones I can support from the design.]</span></p>
+				</div>
+			</article>
+
+			<article class="card decision">
+				<header>
+					<h3>Decision: how the operator controls the vehicle</h3>
+					<div class="tags"><span class="tag">time</span><span class="tag">availability</span></div>
+				</header>
+				<div class="opt">
+					<span class="label">Alternative considered</span>
+					<p>A hobby RC transmitter and receiver, with the receiver's outputs read by the Pico. This was in our first plan.</p>
+				</div>
+				<div class="opt chosen">
+					<span class="label">What we chose</span>
+					<p>A tethered setup. The Pico gets its commands over a USB cable from a Raspberry Pi on a surface buoy. The operator drives from a laptop with an Xbox controller. The laptop reaches the buoy over a Bluetooth network connection and SSH.</p>
+				</div>
+				<div class="why">
+					<p>The vehicle has to be tethered anyway. An RC link does not work underwater, so the tether can carry the commands as well. <span class="ph">[CONFIRM: your team's actual reason for dropping the RC receiver, and for using Bluetooth plus SSH instead of Wi-Fi.]</span> The cost is a longer chain of parts that can fail. We saw this when the link kept dropping while the Pi ran from a laptop USB port and reported undervoltage. It connected reliably once the Pi ran from a power bank.</p>
 				</div>
 			</article>
 
@@ -400,11 +418,12 @@
 			</div>
 			<div class="card">
 				<h3>Battery monitoring</h3>
-				<p class="ph">ADS1115 + JST-XH balance lead: divider resistor values and how cell voltages are computed.</p>
+				<p>The battery's balance lead has a tap after each of the three cells. Each tap goes through a resistor divider into one input of an ADS1115 16-bit converter. The Pico reads the converter over I²C. The cells are found by subtracting neighbouring taps. Cell 1 is the first tap. Cell 2 is the second tap minus the first. Cell 3 is the third tap minus the second. The vehicle design uses dividers of 100k/200k, 200k/100k and 100k/30k. These keep every input under 3 V on the Pico's 3.3 V supply.</p>
+				<p>We tested the idea on the bench with an Arduino Nano and 20k/10k dividers (÷3) on the ADS1115's ±6.144 V range, powered from 5 V. The program flagged our first wiring as out of range. The taps had been connected in reverse order. With the order fixed it read the cells at 4.230, 4.210 and 4.205 V and the pack at 12.645 V. That is a spread of 25 mV before calibration. The software limits are a warning at a pack voltage of 10.8 V, a stop at 10.2 V, and a stop if any cell goes under 3.3 V. <span class="ph">[CONFIRM: does the vehicle firmware read the monitor? In the Pico code we wrote it does not yet. Add your multimeter-checked calibration result if you did it.]</span></p>
 			</div>
 			<div class="card">
 				<h3>Sensors</h3>
-				<p class="ph">Tritech Micron sonar and leak sensor wiring and interfaces.</p>
+				<p><b>Leak sensor.</b> An Arduino-style three-pin water sensor (signal, +, -) powered from the Pico's 3.3 V pin, not 5 V, so its signal can never exceed the Pico's input limit. A bench script reads it as a digital input. It only reports water after five reads in a row (100 ms), so a splash does not trigger it. <span class="ph">[CONFIRM: pin, and whether it is connected in the final vehicle. The bench script uses GP10. Our design notes planned an analog input on GP26.]</span></p>
 			</div>
 			<div class="card">
 				<h3>Wiring &amp; harnessing</h3>
@@ -431,9 +450,9 @@
 		</div>
 
 		<!-- Replace href with your repo URL -->
-		<a class="repo-card reveal" href="#" rel="noopener">
+		<a class="repo-card reveal" href="https://github.com/Glorb456/pie_final_AATV" rel="noopener">
 			<span class="icon">&lt;/&gt;</span>
-			<span><b>Complete source code</b><small class="ph">github.com/your-org/aatv</small></span>
+			<span><b>Complete source code</b><small>github.com/Glorb456/pie_final_AATV</small></span>
 			<span class="arrow">→</span>
 		</a>
 
@@ -444,29 +463,41 @@
 			</figure>
 			<div class="stack">
 				<div class="card">
-					<h3>Raspberry Pi 4 <span class="tag outline">high level</span></h3>
-					<p class="ph">What it runs (controller input, sonar processing, etc.), language, and main loop structure.</p>
+					<h3>Laptop <span class="tag outline">operator</span></h3>
+					<p><code>laptop_controller.py</code> is written in Python with pygame. It reads the wired Xbox controller and applies a deadzone to the sticks. It runs the arming logic. The vehicle only moves after RB has been held for a second with the left stick centred and the triggers released. The emergency button disarms it. Twenty times a second it builds one line, <code>C thr rud elv pump valve arm emerg</code>, and writes it to a single SSH session open to the Pi. When the program ends it sends a stop line.</p>
+				</div>
+				<div class="card">
+					<h3>Raspberry Pi 3B <span class="tag outline">relay on the buoy</span></h3>
+					<p><code>pi_forwarder.py</code> is a short Python program started over SSH. It opens the Pico's USB serial port. It passes each command line from the SSH session to the Pico. It copies the Pico's status lines back. If the SSH session ends it sends a stop line before it exits. It makes no driving decisions.</p>
 				</div>
 				<div class="card">
 					<h3>Raspberry Pi Pico <span class="tag outline">firmware</span></h3>
-					<p class="ph">What it runs (servo PWM, pump/valve switching, BMS reads), language, how it talks to the Pi.</p>
+					<p><code>pico_main.py</code> runs as <code>main.py</code> in MicroPython. It reads command lines from USB serial and checks each one before anything moves. It boots disarmed. It only arms after it has seen a disarmed line and then an armed line, so a laptop that was already armed cannot arm it after a reset. If no command arrives for 500 ms it stops everything. The emergency flag turns the pump on and everything else off. It works even when disarmed. The pump and valve can never be on together. The thruster waits four seconds at neutral after power-up to arm its speed controller, and its pulse is capped at 20 % of full range. A rebind mode lets us reassign the four servo outputs from the controller after rewiring. It saves the table in a file on the Pico.</p>
 				</div>
 			</div>
 		</div>
 
 		<div class="subhead">External dependencies</div>
 		<ul class="deps reveal">
-			<li><b class="ph">OS on the Raspberry Pi 4 + version</b><small>Pi 4</small></li>
-			<li><b class="ph">Pico runtime/SDK (MicroPython / C SDK / Arduino) + version</b><small>Pico</small></li>
-			<li><b class="ph">Language + version</b><small>Pi 4</small></li>
-			<li><b class="ph">Controller input library</b><small>Pi 4</small></li>
-			<li><b class="ph">Sonar interface library / driver</b><small>Pi 4</small></li>
-			<li><b class="ph">ADS1115 library</b><small>Pico</small></li>
+			<li><b>Raspberry Pi OS (Debian, 64-bit), kernel 6.18</b><small>Pi 3B</small></li>
+			<li><b>MicroPython <span class="ph">[CONFIRM: version. Run import sys; print(sys.version) on the Pico.]</span></b><small>Pico</small></li>
+			<li><b>Python 3.12 on the laptop, Python 3 on the Pi</b><small>laptop and Pi</small></li>
+			<li><b>pygame 2.6.1 (controller input)</b><small>laptop</small></li>
+			<li><b>pyserial 3.5 (USB serial to the Pico) and mpremote 1.29 (copying files to the Pico)</b><small>Pi and laptop</small></li>
+			<li><b>Adafruit ADS1X15 library, 2.5 or newer (battery monitor bench test, Arduino Nano) <span class="ph">[CONFIRM: the library used on the vehicle]</span></b><small>bench test</small></li>
 		</ul>
 
 		<div class="subhead">Build &amp; run</div>
 		<div class="card reveal">
-			<p class="ph">Step-by-step: flash the Pico, set up the Pi, pair the controller, start the code. Someone with the same parts should be able to get it running from this alone.</p>
+			<ol>
+				<li>Flash MicroPython on the Pico. With the Pico on the laptop's USB, copy the firmware and restart it: <code>mpremote cp pico_main.py :main.py</code>, then <code>mpremote reset</code>.</li>
+				<li>Set up the Pi. Use Raspberry Pi OS with SSH on, <code>bluez-tools</code>, a network bridge <code>pan0</code> at 192.168.50.1/24, and a systemd service that runs <code>bt-network -s nap pan0</code> at boot. Put <code>pi_forwarder.py</code> in the user's home folder and install <code>python3-serial</code>.</li>
+				<li>Pair the laptop with the Pi. Add a NetworkManager Bluetooth connection with the address 192.168.50.2/24. Set up SSH key login.</li>
+				<li>Power the Pi from a power bank rated 2.4 A or more. In our tests a laptop USB port was not enough and the link kept dropping.</li>
+				<li>Plug the Pico into one of the Pi's USB ports. It appears as <code>/dev/ttyACM0</code>. Plug the controller into the laptop.</li>
+				<li>On the laptop, bring the Bluetooth connection up. Wait about 15 seconds. Check <code>ping 192.168.50.1</code>. Then run <code>python3 laptop_controller.py</code> from a virtual environment with pygame installed.</li>
+				<li>Hold RB for one second to arm. LB is the emergency ascent.</li>
+			</ol>
 		</div>
 	</div>
 </section>
