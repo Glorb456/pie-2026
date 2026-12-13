@@ -5,6 +5,9 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>AATV | PIE Fall 2026</title>
 	<meta name="description" content="AATV: PIE Fall 2026 final project. Design process, system diagrams, electrical, mechanical and software design, and full bill of materials.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="styles.css">
 	<script>document.documentElement.classList.add("js");</script>
 </head>
@@ -15,7 +18,7 @@
 	HOW TO USE THIS TEMPLATE
 	--------------------------------------------------------------------------
 	* Anything with class="ph" is a placeholder prompt. Replace it with your own
-	  writing and remove the "ph" class. The maroon badge in the bottom-right
+	  writing and remove the "ph" class. The black badge in the bottom-right
 	  corner counts how many are left.
 	* Anything with class="media-ph" is an image/video slot. Swap the <div> for
 	  <img src="images/..." alt="..."> or a <video>/<iframe> (examples inline).
@@ -28,7 +31,7 @@
 
 <nav class="nav" aria-label="Sections">
 	<div class="wrap">
-		<a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>AATV</a>
+		<a class="brand" href="#top">AATV · PIE 2026</a>
 		<div class="nav-links">
 			<a href="#overview">Overview</a>
 			<a href="#demo">Demo</a>
@@ -40,20 +43,29 @@
 			<a href="#bom">BOM</a>
 			<a href="#team">Team</a>
 		</div>
+		<!-- Replace href with your code repository -->
+		<a class="btn btn-dark nav-cta" href="#software">Source code</a>
 	</div>
 </nav>
 
 <!-- ============================ HERO ============================ -->
 <header class="hero" id="top">
 	<div class="wrap">
-		<div class="eyebrow">PIE · ENGR2110 · Fall 2026</div>
-		<h1>AATV<span class="accent">.</span></h1>
-		<p class="lede ph">One or two sentences: what is AATV and what does it do? Spell out the acronym here.</p>
-		<div class="hero-actions">
-			<a class="btn btn-primary" href="#demo">See it in action ↓</a>
-			<!-- Replace href with your code repository -->
-			<a class="btn btn-ghost" href="#software">Source code →</a>
-			<a class="btn btn-ghost" href="#bom">Bill of materials</a>
+		<!-- Three photos of the vehicle. Swap each .media-ph for <img src="images/..." alt="..."> -->
+		<div class="hero-strip">
+			<div class="media-ph"><div><strong>Hero photo 1</strong><code>images/hero-1.jpg</code></div></div>
+			<div class="media-ph"><div><strong>Hero photo 2</strong><code>images/hero-2.jpg</code></div></div>
+			<div class="media-ph"><div><strong>Hero photo 3</strong><code>images/hero-3.jpg</code></div></div>
+		</div>
+
+		<h1 class="mega">AATV</h1>
+
+		<div class="hero-foot">
+			<p class="lede ph">One or two sentences: what is AATV and what does it do? Spell out the acronym here.</p>
+			<div class="hero-actions">
+				<a class="btn btn-dark" href="#demo">See it in action</a>
+				<a class="btn btn-light" href="#bom">Bill of materials</a>
+			</div>
 		</div>
 
 		<div class="hero-stats">
@@ -97,7 +109,7 @@
 </section>
 
 <!-- ============================ 02 DEMO ============================ -->
-<section class="block dark" id="demo">
+<section class="block maroon" id="demo">
 	<div class="wrap">
 		<div class="section-head reveal">
 			<div class="section-num">02</div>
@@ -136,7 +148,7 @@
 		<div class="subhead">What worked, what didn't</div>
 		<div class="grid-2 reveal">
 			<div class="card">
-				<h3>Demonstrated <span class="tag maroon">Working</span></h3>
+				<h3>Demonstrated <span class="tag solid">Working</span></h3>
 				<p class="ph">List the behaviours you showed working on demo day.</p>
 			</div>
 			<div class="card">
@@ -158,9 +170,11 @@
 			</div>
 		</div>
 
-		<figure class="reveal">
-			<img src="images/system-diagram.png" alt="AATV system diagram showing energy and data flow">
-			<figcaption class="ph">Note that future iterations will include a solenoid valve and a 24 volt stepper</figcaption>
+		<figure class="diagram reveal">
+			<a href="images/system-diagram.png" target="_blank" rel="noopener" title="Open full size">
+				<img src="images/system-diagram.png" alt="AATV system diagram showing energy and data flow">
+			</a>
+			<figcaption>Note that future iterations will include a solenoid valve and a 24 volt stepper</figcaption>
 		</figure>
 
 		<div class="subhead">Subsystems</div>
@@ -406,7 +420,7 @@
 </section>
 
 <!-- ============================ 07 SOFTWARE ============================ -->
-<section class="block dark" id="software">
+<section class="block" id="software">
 	<div class="wrap">
 		<div class="section-head reveal">
 			<div class="section-num">07</div>
@@ -859,8 +873,24 @@
 
 <footer>
 	<div class="wrap">
-		<span>AATV · Principles of Integrated Engineering · Olin College · Fall 2026</span>
-		<span><a href="https://olincollege.github.io/pie-2026">All PIE 2026 projects</a> · <a href="#top">Back to top ↑</a></span>
+		<div class="foot-cols">
+			<div>
+				<b>AATV</b><br>
+				Principles of Integrated Engineering<br>
+				Olin College · Fall 2026
+			</div>
+			<div>
+				<!-- Replace with your repo URL -->
+				<a href="#software">Source code</a><br>
+				<a href="#bom">Bill of materials</a><br>
+				<a href="https://olincollege.github.io/pie-2026">All PIE 2026 projects</a>
+			</div>
+			<div>
+				<a href="#top">Back to top ↑</a>
+			</div>
+		</div>
+		<!-- Full-width team / vehicle photo. Swap for <img src="images/team.jpg" alt="..."> -->
+		<div class="media-ph wide foot-photo"><div><strong>Team photo with the vehicle</strong><code>images/team.jpg</code></div></div>
 	</div>
 </footer>
 
