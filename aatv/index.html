@@ -72,7 +72,7 @@
 			<div><span class="k">Reimbursed spend</span><span class="v" data-bind="purchased">—</span></div>
 			<div><span class="k">Replication cost</span><span class="v" data-bind="replication">—</span></div>
 			<div><span class="k">BOM line items</span><span class="v" data-bind="count">—</span></div>
-			<div><span class="k">Team</span><span class="v"><span class="ph">#</span> people</span></div>
+			<div><span class="k">Team</span><span class="v">5 people</span></div>
 		</div>
 	</div>
 </header>
@@ -189,7 +189,7 @@
 			</div>
 			<div class="card">
 				<h3>Control &amp; sensing</h3>
-				<p>The Raspberry Pi Pico inside the vehicle drives everything that moves. It sends 50 Hz servo-style pulses to four servos and the thruster speed controller. It switches the bilge pump and solenoid valve through two logic-level MOSFETs. It also holds the safety rules and stops the vehicle if commands stop arriving. It gets its commands from the Raspberry Pi over a 10 ft USB cable. That cable also powers it. Sensing is a battery monitor and a leak sensor. The battery monitor is an ADS1115 reading the battery's balance lead. <span class="ph">[CONFIRM: does the final firmware read the battery monitor and leak sensor? In the Pico code we wrote, it does not yet.]</span></p>
+				<p>The Raspberry Pi Pico inside the vehicle drives everything that moves. It sends 50 Hz servo-style pulses to four servos and the thruster speed controller. It switches the bilge pump and solenoid valve through two logic-level MOSFETs. It also holds the safety rules and stops the vehicle if commands stop arriving. It gets its commands from the Raspberry Pi over a 10 ft USB cable. That cable also powers it. Sensing is a leak sensor and a battery monitor. The leak sensor works. The battery monitor is an ADS1115 reading the battery's balance lead. It is not part of the vehicle firmware yet.</p>
 			</div>
 			<div class="card">
 				<h3>Hull &amp; sealing</h3>
@@ -284,7 +284,7 @@
 					<p>The Pi only relays commands. A Pico in the vehicle makes the servo pulses and switches the pump and valve.</p>
 				</div>
 				<div class="why">
-					<p>Linux on the Pi is not a real-time system. Timing-critical pulses are better made by a microcontroller. The Pico also fails safe on its own. It is powered over the USB cable, so if the cable is lost it loses power. The MOSFET gates are held low by pull-down resistors, so the pump stays off and the valve stays closed. The speed controller stops when its signal disappears. If the cable stays connected but the commands stop, the firmware does the same after half a second. <span class="ph">[CONFIRM: add the team's own reasons, for example that both boards were already owned. The reasons above are the technical ones I can support from the design.]</span></p>
+					<p>Linux on the Pi is not a real-time system. Timing-critical pulses are better made by a microcontroller. The Pico also fails safe on its own. It is powered over the USB cable, so if the cable is lost it loses power. The MOSFET gates are held low by pull-down resistors, so the pump stays off and the valve stays closed. The speed controller stops when its signal disappears. If the cable stays connected but the commands stop, the firmware does the same after half a second. The Pi is also a poor fit for driving motors and servos directly. It has only two hardware PWM channels, and we need five pulse outputs: four servos and the thruster speed controller. A microcontroller is the usual choice for that job, so the Pico drives the vehicle and the Pi handles the link to the operator.</p>
 				</div>
 			</article>
 
@@ -302,27 +302,10 @@
 					<p>A tethered setup. The Pico gets its commands over a USB cable from a Raspberry Pi on a surface buoy. The operator drives from a laptop with an Xbox controller. The laptop reaches the buoy over a Bluetooth network connection and SSH.</p>
 				</div>
 				<div class="why">
-					<p>The vehicle has to be tethered anyway. An RC link does not work underwater, so the tether can carry the commands as well. <span class="ph">[CONFIRM: your team's actual reason for dropping the RC receiver, and for using Bluetooth plus SSH instead of Wi-Fi.]</span> The cost is a longer chain of parts that can fail. We saw this when the link kept dropping while the Pi ran from a laptop USB port and reported undervoltage. It connected reliably once the Pi ran from a power bank.</p>
+					<p>We dropped the RC receiver because an RC link does not work underwater. The vehicle has to be tethered anyway, so the tether carries the commands. We used Bluetooth plus SSH because there is no Wi-Fi outside. The cost is a longer chain of parts that can fail. We saw this when the link kept dropping while the Pi ran from a laptop USB port and reported undervoltage. It connected reliably once the Pi ran from a power bank.</p>
 				</div>
 			</article>
 
-			<article class="card decision">
-				<header>
-					<h3>Decision: <span class="ph">e.g., water-bladder ballast with pump + valve vs. alternative depth control</span></h3>
-					<div class="tags"><span class="tag">budget</span></div>
-				</header>
-				<div class="opt">
-					<span class="label">Alternative considered</span>
-					<p class="ph">What was the other path?</p>
-				</div>
-				<div class="opt chosen">
-					<span class="label">What we chose</span>
-					<p class="ph">What you went with.</p>
-				</div>
-				<div class="why">
-					<p class="ph">Why.</p>
-				</div>
-			</article>
 		</div>
 	</div>
 </section>
@@ -419,11 +402,11 @@
 			<div class="card">
 				<h3>Battery monitoring</h3>
 				<p>The battery's balance lead has a tap after each of the three cells. Each tap goes through a resistor divider into one input of an ADS1115 16-bit converter. The Pico reads the converter over I²C. The cells are found by subtracting neighbouring taps. Cell 1 is the first tap. Cell 2 is the second tap minus the first. Cell 3 is the third tap minus the second. The vehicle design uses dividers of 100k/200k, 200k/100k and 100k/30k. These keep every input under 3 V on the Pico's 3.3 V supply.</p>
-				<p>We tested the idea on the bench with an Arduino Nano and 20k/10k dividers (÷3) on the ADS1115's ±6.144 V range, powered from 5 V. The program flagged our first wiring as out of range. The taps had been connected in reverse order. With the order fixed it read the cells at 4.230, 4.210 and 4.205 V and the pack at 12.645 V. That is a spread of 25 mV before calibration. The software limits are a warning at a pack voltage of 10.8 V, a stop at 10.2 V, and a stop if any cell goes under 3.3 V. <span class="ph">[CONFIRM: does the vehicle firmware read the monitor? In the Pico code we wrote it does not yet. Add your multimeter-checked calibration result if you did it.]</span></p>
+				<p>We tested the idea on the bench with an Arduino Nano and 20k/10k dividers (÷3) on the ADS1115's ±6.144 V range, powered from 5 V. The program flagged our first wiring as out of range. The taps had been connected in reverse order. With the order fixed it read the cells at 4.230, 4.210 and 4.205 V and the pack at 12.645 V. That is a spread of 25 mV before calibration. The software limits are a warning at a pack voltage of 10.8 V, a stop at 10.2 V, and a stop if any cell goes under 3.3 V. The monitor is not part of the vehicle firmware yet.</p>
 			</div>
 			<div class="card">
 				<h3>Sensors</h3>
-				<p><b>Leak sensor.</b> An Arduino-style three-pin water sensor (signal, +, -) powered from the Pico's 3.3 V pin, not 5 V, so its signal can never exceed the Pico's input limit. A bench script reads it as a digital input. It only reports water after five reads in a row (100 ms), so a splash does not trigger it. <span class="ph">[CONFIRM: pin, and whether it is connected in the final vehicle. The bench script uses GP10. Our design notes planned an analog input on GP26.]</span></p>
+				<p><b>Leak sensor.</b> An Arduino-style three-pin water sensor (signal, +, -) powered from the Pico's 3.3 V pin, not 5 V, so its signal can never exceed the Pico's input limit. A bench script reads it as a digital input. It only reports water after five reads in a row (100 ms), so a splash does not trigger it. It is read on pin GP10, and the on-board LED lights when it detects water. It works.</p>
 			</div>
 			<div class="card">
 				<h3>Wiring &amp; harnessing</h3>
@@ -484,7 +467,7 @@
 			<li><b>Python 3.12 on the laptop, Python 3 on the Pi</b><small>laptop and Pi</small></li>
 			<li><b>pygame 2.6.1 (controller input)</b><small>laptop</small></li>
 			<li><b>pyserial 3.5 (USB serial to the Pico) and mpremote 1.29 (copying files to the Pico)</b><small>Pi and laptop</small></li>
-			<li><b>Adafruit ADS1X15 library, 2.5 or newer (battery monitor bench test, Arduino Nano) <span class="ph">[CONFIRM: the library used on the vehicle]</span></b><small>bench test</small></li>
+			<li><b>Adafruit ADS1X15 library, 2.5 or newer (battery monitor bench test, Arduino Nano)</b><small>bench test</small></li>
 		</ul>
 
 		<div class="subhead">Build &amp; run</div>
@@ -870,6 +853,11 @@
 		</div>
 
 		<div class="team reveal">
+			<div class="member">
+				<div class="media-ph"><div><strong>Photo</strong></div></div>
+				<b class="ph">Name</b>
+				<small class="ph">Role / focus areas</small>
+			</div>
 			<div class="member">
 				<div class="media-ph"><div><strong>Photo</strong></div></div>
 				<b class="ph">Name</b>
