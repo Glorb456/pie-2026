@@ -140,6 +140,7 @@ section.block.maroon .section-head p { color: rgba(255, 255, 255, .82); }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .stack > * + * { margin-top: 18px; }
+.software-layout > figure, .software-layout > .stack { grid-column: 1 / -1; }
 
 .card { background: var(--box); border-radius: var(--r); padding: 24px; }
 section.block.alt .card { background: var(--white); }

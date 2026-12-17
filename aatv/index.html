@@ -254,19 +254,19 @@
 		<div class="stack reveal">
 			<article class="card decision">
 				<header>
-					<h3>Decision: <span class="ph">e.g., potting leads through cable glands vs. Deutsch connectors</span></h3>
+					<h3>Decision: <span class="ph">electronic waterproofing</span></h3>
 					<div class="tags"><span class="tag">budget</span><span class="tag">time</span></div>
 				</header>
 				<div class="opt">
-					<span class="label">Alternative considered</span>
-					<p class="ph">What was the other path, and what would it have taken?</p>
+					<span class="label">Alternatives considered</span>
+					<p class="ph">Waterproofing with epoxy filled 3D printed gaskets, wire clams, and flextape</p>
 				</div>
 				<div class="opt chosen">
 					<span class="label">What we chose</span>
-					<p class="ph">What you went with.</p>
+					<p class="ph">Using a dry-box with cable glands, hot glue, and absorptive material to water seal the electronics</p>
 				</div>
 				<div class="why">
-					<p class="ph">Why: the reasoning (cost, schedule, parts on hand, team experience). Note when the other option makes more sense for someone with a different budget or timeline.</p>
+					<p class="ph">The epoxy 3d printed gasket wasn’t waterproof, the wire clam did not fit the size of our wires, and flex tape would be too permanent (we need to take the dry-box on/off regularly to recharge the batteries)</p>
 				</div>
 			</article>
 
@@ -303,6 +303,24 @@
 				</div>
 				<div class="why">
 					<p>We dropped the RC receiver because an RC link does not work underwater. The vehicle has to be tethered anyway, so the tether carries the commands. We used Bluetooth plus SSH because there is no Wi-Fi outside. The cost is a longer chain of parts that can fail. We saw this when the link kept dropping while the Pi ran from a laptop USB port and reported undervoltage. It connected reliably once the Pi ran from a power bank.</p>
+				</div>
+			</article>
+
+			<article class="card decision">
+				<header>
+					<h3>How long should we make our submarine?</h3>
+					<div class="tags"><span class="tag">time</span><span class="tag">availability</span></div>
+				</header>
+				<div class="opt">
+					<span class="label">Alternative considered</span>
+					<p>Split the tube into two 12 inch long compartments.</p>
+				</div>
+				<div class="opt chosen">
+					<span class="label">What we chose</span>
+					<p>Use a 22 inch tube for the body of the submarine.</p>
+				</div>
+				<div class="why">
+					<p>Long wires for the double walled design would have increased the risk of electrical failures.</p>
 				</div>
 			</article>
 
@@ -376,6 +394,16 @@
 			<figcaption class="ph">Caption. Reference designators (F1–F3, Q1–Q2, D3–D4, U6, G3–G4) should match the BOM.</figcaption>
 		</figure>
 
+		<figure class="reveal">
+    	<img src="images/wiring_diagram.png" alt="Full wiring diagram">
+    	<figcaption class="ph">This wiring diagram is for non-soldered components. The arch signifies that the two wires aren't connected. The servo's green wire is positive, white is negative, and yellow is signal.</figcaption>
+		</figure>
+
+		<!-- <figure class="reveal">
+			<strong>Full wiring diagram</strong>KiCad export or clean hand drawing<br><code>images/wiring_diagram.png</code></div></div>
+			<figcaption class="ph">Caption. Reference designators (F1–F3, Q1–Q2, D3–D4, U6, G3–G4) should match the BOM.</figcaption>
+		</figure> -->
+
 		<div class="subhead">Power rails</div>
 		<!-- Values below come directly from our BOM notes. Verify against the final build. -->
 		<div class="table-wrap reveal">
@@ -388,7 +416,7 @@
 					<tr><td>12 V bus</td><td>Battery via bus bars</td><td>F3</td><td>Solenoid valve (switched by Q2)</td></tr>
 					<tr><td>7.5 V servo rail</td><td>Buck converter, 20 A</td><td>1000 µF bulk cap at output</td><td>Savox SW-1250MG ×2, Hitec DB777WP ×2</td></tr>
 					<tr><td>24 V pump rail</td><td>12 → 24 V boost, 3 A</td><td>F2 (2.5 A)</td><td>Rule bilge pump (switched by Q1)</td></tr>
-					<tr><td>Thruster</td><td><span class="ph">source</span></td><td><span class="ph">fuse</span></td><td>Diamond Dynamics thruster, 5–13 A</td></tr>
+					<tr><td>Thruster</td><td>12 V bus</td><td>F3</td><td>Diamond Dynamics thruster, 5–13 A</td></tr>
 					<tr><td>Compute</td><td>Anker USB battery pack</td><td>n/a (isolated)</td><td>Raspberry Pi 4 → Pico over USB</td></tr>
 				</tbody>
 			</table>
@@ -416,7 +444,26 @@
 
 		<div class="callout reveal">
 			<h4>Analysis</h4>
-			<p class="ph">Power budget (current draw per load, worst case total vs. battery and converter ratings), fuse sizing rationale, expected runtime, voltage-divider calculations.</p>
+			<h3>Power budget</h3>
+			<div class="table-wrap">
+				<table class="spec">
+					<thead>
+						<tr><th>Load</th><th>Rail</th><th>Budget current</th><th>Load power</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>Bilge pump</td><td>24 V</td><td>1 A</td><td>24 W</td></tr>
+						<tr><td>Thruster</td><td>12 V</td><td>12 A</td><td>144 W</td></tr>
+						<tr><td>Rudder servos ×2</td><td>7.5 V</td><td>0.15 A × 2 = 0.30 A</td><td>2.25 W</td></tr>
+						<tr><td>Elevator servos ×2</td><td>7.5 V</td><td>0.30 A × 2 = 0.60 A</td><td>4.50 W</td></tr>
+					</tbody>
+					<tfoot>
+						<tr><td>Budgeted subtotal</td><td>Multiple rails</td><td>13.9 A summed across rails</td><td>174.75 W</td></tr>
+					</tfoot>
+				</table>
+			</div>
+			<p><strong>Converter and fuse checks.</strong> The 1 A pump load is below the 24 V boost converter's 3 A output rating, and the 0.9 A combined servo budget is below the 7.5 V buck converter's 20 A rating. Check peak and stall currents against the converters' continuous ratings. F2 is listed as 2.5 A on the boost-converter input; a 24 W pump alone needs 2 A from 12 V ideally, before conversion losses or startup current, so verify F2 against the converter and pump specifications. The installed ratings for F1 and F3 are not documented here. Confirm all fuse ratings protect their wiring while tolerating normal startup current before treating the circuit as verified.</p>
+			<p><strong>Battery and expected runtime.</strong> Usable runtime is approximately 15.8 minutes at the 174.75 W budget.The Raspberry Pi is powered by its separate battery pack, so it is excluded.</p>
+			<p><strong>Voltage-divider calculations.</strong> For each tap, V<sub>out</sub> = V<sub>tap</sub> × R<sub>bottom</sub> / (R<sub>top</sub> + R<sub>bottom</sub>). The 100 kΩ / 200 kΩ, 200 kΩ / 100 kΩ, and 100 kΩ / 30 kΩ top/bottom dividers produce about 2.80 V, 2.80 V, and 2.91 V. These voltages are ideal for the raspberry pico to recieve.</p>
 		</div>
 	</div>
 </section>
@@ -439,9 +486,9 @@
 			<span class="arrow">→</span>
 		</a>
 
-		<div class="grid-2 reveal" style="margin-top:28px">
+		<div class="grid-2 software-layout reveal" style="margin-top:28px">
 			<figure>
-				<div class="media-ph"><div><strong>Software architecture diagram</strong>Processes, threads, message flow<br><code>images/software-arch.png</code></div></div>
+				<img src="images/software-arch.png" alt="Software architecture diagram showing processes, threads, and message flow">
 				<figcaption class="ph">Caption</figcaption>
 			</figure>
 			<div class="stack">
