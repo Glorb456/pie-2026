@@ -51,11 +51,11 @@
 <!-- ============================ HERO ============================ -->
 <header class="hero" id="top">
 	<div class="wrap">
-		<!-- Three photos of the vehicle. Swap each .media-ph for <img src="images/..." alt="..."> -->
+		<!-- Three photos of the vehicle (4:3 crop set in styles.css) -->
 		<div class="hero-strip">
-			<div class="media-ph"><div><strong>Hero photo 1</strong><code>images/hero-1.jpg</code></div></div>
-			<div class="media-ph"><div><strong>Hero photo 2</strong><code>images/hero-2.jpg</code></div></div>
-			<div class="media-ph"><div><strong>Hero photo 3</strong><code>images/hero-3.jpg</code></div></div>
+			<img src="images/hero-1.jpg" alt="The AATV on the bank of a pond, with its clear hull, tail fins, and tether running to the surface buoy">
+			<img src="images/hero-2.jpg" alt="A team member wades into the pond carrying the AATV while teammates on the bank run it from a laptop and controller">
+			<img src="images/hero-3.jpg" alt="A team member in the water holding the AATV at the surface, tethered to an operator on the bank">
 		</div>
 
 		<h1 class="mega">AATV</h1>
@@ -132,16 +132,16 @@
 
 		<div class="gallery reveal">
 			<figure>
-				<div class="media-ph"><div><strong>Photo</strong><code>images/final-1.jpg</code></div></div>
-				<figcaption class="ph">Caption</figcaption>
+				<img src="images/final-1.jpg" alt="The AATV on the bank, tethered to the surface buoy at the water's edge, with the operator laptop in the foreground">
+				<figcaption>The full system laid out before a pond test: the vehicle, the tether, and the surface buoy that carries the Raspberry Pi.</figcaption>
 			</figure>
 			<figure>
-				<div class="media-ph"><div><strong>Photo</strong><code>images/final-2.jpg</code></div></div>
-				<figcaption class="ph">Caption</figcaption>
+				<img src="images/final-2.jpg" alt="Team members on the bank preparing to launch, with the buoy in the water, the vehicle at the edge, and a laptop and Xbox controller">
+				<figcaption>Getting ready to launch: the buoy is already floating, and the operator laptop and wired Xbox controller are set up on the bank.</figcaption>
 			</figure>
 			<figure>
-				<div class="media-ph"><div><strong>Photo</strong><code>images/final-3.jpg</code></div></div>
-				<figcaption class="ph">Caption</figcaption>
+				<img src="images/final-3.jpg" alt="A team member assembling the AATV on a workbench, with the battery, wiring, and bilge pump visible through the clear hull">
+				<figcaption>Final assembly on the bench. The clear hull shows the battery, the wiring harness, and the bilge pump.</figcaption>
 			</figure>
 		</div>
 
@@ -244,6 +244,47 @@
 			</div>
 		</div>
 
+		<div class="subhead">Build log</div>
+		<!-- In build order. Each photo opens full size. -->
+		<div class="gallery build-log reveal">
+			<figure>
+				<a href="images/build-1.jpg" target="_blank" rel="noopener"><img src="images/build-1.jpg" alt="Power wiring laid out on a bench: a waterproof switch box, an inline fuse holder, a blue battery connector, and a terminal block" loading="lazy"></a>
+				<figcaption><span class="step-n">1</span>The first power harness: the waterproof switch, an inline fuse, the battery connector, and a terminal block.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/build-2.jpg" target="_blank" rel="noopener"><img src="images/build-2.jpg" alt="A Raspberry Pi Pico W on a breadboard with jumper wires, resistors, and a transistor in a TO-220 package" loading="lazy"></a>
+				<figcaption><span class="step-n">2</span>The control electronics on a breadboard, built around the Raspberry Pi Pico W.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/build-3.jpg" target="_blank" rel="noopener"><img src="images/build-3.jpg" alt="An open black drybox holding a LiPo battery and wiring, with a terminal block in front" loading="lazy"></a>
+				<figcaption><span class="step-n">3</span>The first fit of the battery and wiring in the drybox.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/build-4.jpg" target="_blank" rel="noopener"><img src="images/build-4.jpg" alt="The clear hull on its side with one endcap on, and a protoboard and loose wiring pushed inside" loading="lazy"></a>
+				<figcaption><span class="step-n">4</span>The first fit in the hull: the electronics on a protoboard, with one endcap on.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/build-5.jpg" target="_blank" rel="noopener"><img src="images/build-5.jpg" alt="Gloved hands pouring epoxy from a cup around a bundle of wires passing through a small cap" loading="lazy"></a>
+				<figcaption><span class="step-n">5</span>Epoxy potting test on a bundle of wires. This came before we added any cable glands to the drybox.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/build-6.jpg" target="_blank" rel="noopener"><img src="images/build-6.jpg" alt="The open drybox, now with cable glands, holding a finned voltage converter and wiring, connected through the hull to an endcap" loading="lazy"></a>
+				<figcaption><span class="step-n">6</span>Assembly: the drybox now has cable glands and is wired through the hull to the endcap.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/build-7.jpg" target="_blank" rel="noopener"><img src="images/build-7.jpg" alt="A hand holding an empty drybox with stripped wires coming in through its cable glands" loading="lazy"></a>
+				<figcaption><span class="step-n">7</span>Wires routed in through the drybox's cable glands, ready to be connected.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/build-8.jpg" target="_blank" rel="noopener"><img src="images/build-8.jpg" alt="The Pico W soldered onto a blue protoboard inside the drybox, next to a red leak sensor strip" loading="lazy"></a>
+				<figcaption><span class="step-n">8</span>The Pico soldered onto a protoboard inside the drybox, replacing the breadboard. The leak sensor is on the left.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/build-9.jpg" target="_blank" rel="noopener"><img src="images/build-9.jpg" alt="The packed drybox, with its fuse and cable glands, mounted to the endcap before the hull is sealed" loading="lazy"></a>
+				<figcaption><span class="step-n">9</span>Before sealing: the packed drybox, with its fuse and glands, mounted to the endcap.</figcaption>
+			</figure>
+		</div>
+
 		<div class="subhead">Key trade-offs</div>
 		<!--
 			One card per major decision. Tag each with what drove it: budget, time,
@@ -341,12 +382,23 @@
 
 		<div class="grid-2 reveal">
 			<figure>
-				<div class="media-ph"><div><strong>CAD render: full assembly</strong><code>images/cad-assembly.png</code></div></div>
-				<figcaption class="ph">Caption</figcaption>
+				<a href="images/cad-assembly.png" target="_blank" rel="noopener"><img class="cad" src="images/cad-assembly.png" alt="CAD render of the full AATV assembly: a rounded front endcap with a switch box, a clear hull containing the drybox and bilge pump, and a blue tail ring with four fins"></a>
+				<figcaption>The full assembly in CAD. The front endcap carries the power switch. The clear hull holds the drybox and bilge pump. The tail ring carries four servo-driven fins.</figcaption>
 			</figure>
 			<figure>
-				<div class="media-ph"><div><strong>CAD: exploded view / section</strong><code>images/cad-exploded.png</code></div></div>
-				<figcaption class="ph">Caption</figcaption>
+				<a href="images/cad-exploded.png" target="_blank" rel="noopener"><img class="cad" src="images/cad-exploded.png" alt="Exploded CAD view of the AATV showing the tail ring, rear bulkhead with servos and fins, hull tube, drybox, bilge pump, front endcap, and switch box"></a>
+				<figcaption>Exploded view: the tail ring, the rear bulkhead with its servos and fins, the hull tube, the drybox, and the front endcap with its switch.</figcaption>
+			</figure>
+		</div>
+
+		<div class="grid-2 photo-pair reveal" style="margin-top:28px">
+			<figure>
+				<img src="images/hull-bench.jpg" alt="The assembled AATV hull on a workbench: a clear tube between two white printed endcaps, with internals visible">
+				<figcaption>The assembled hull on the bench: a clear tube between two printed endcaps.</figcaption>
+			</figure>
+			<figure>
+				<img src="images/hull-interior.jpg" alt="Looking into the open end of the hull at the bilge pump and a steel cylinder">
+				<figcaption>Looking into the open hull: the bilge pump sits beside a steel weight.</figcaption>
 			</figure>
 		</div>
 
@@ -955,8 +1007,7 @@
 				<a href="#top">Back to top ↑</a>
 			</div>
 		</div>
-		<!-- Full-width team / vehicle photo. Swap for <img src="images/team.jpg" alt="..."> -->
-		<div class="media-ph wide foot-photo"><div><strong>Team photo with the vehicle</strong><code>images/team.jpg</code></div></div>
+		<img class="foot-photo" src="images/team.jpg" alt="The four team members by the pond, holding the AATV after a test">
 	</div>
 </footer>
 

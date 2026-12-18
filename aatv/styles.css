@@ -93,7 +93,17 @@ code { font-family: var(--mono); font-size: .82em; background: var(--box); paddi
 .nav-cta { padding: 9px 18px; font-size: .84rem; }
 
 /* ---------- Hero ---------- */
-.hero { background: var(--maroon); color: var(--white); padding: 22px 0 40px; overflow: hidden; }
+/* Large photo behind the hero, framed by a maroon border. The dark gradient keeps white text readable. */
+.hero {
+	background:
+		linear-gradient(rgba(0, 0, 0, .30), rgba(0, 0, 0, .62)),
+		url("images/hero-1.jpg") center 60% / cover no-repeat,
+		var(--maroon);
+	border: 16px solid var(--maroon);
+	color: var(--white); padding: 22px 0 40px; overflow: hidden;
+}
+.hero .mega { text-shadow: 0 4px 30px rgba(0, 0, 0, .35); }
+.hero-strip img { box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
 .hero-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .hero-strip > * { aspect-ratio: 4 / 3; min-width: 0; border-radius: var(--r-sm); }
 .hero-strip img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
@@ -201,6 +211,20 @@ section.block.maroon figcaption { color: rgba(255, 255, 255, .82); }
 section.block.maroon figcaption.ph { color: var(--ink); }
 
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.gallery img, .gallery .media-ph, .photo-pair img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* Build log: square tiles so portrait and landscape shots line up; click opens full size */
+.gallery.build-log img { aspect-ratio: 1 / 1; transition: transform .2s ease; }
+.gallery.build-log a { display: block; overflow: hidden; border-radius: var(--r); }
+.gallery.build-log a:hover img { transform: scale(1.03); }
+.build-log figcaption { display: flex; gap: 8px; align-items: baseline; }
+.step-n {
+	flex: none; display: inline-grid; place-items: center; width: 1.6em; height: 1.6em;
+	border-radius: 999px; background: var(--maroon); color: var(--white); font-weight: 800; font-size: .8rem;
+}
+
+/* CAD screenshots: white sheet behind the render */
+img.cad { background: var(--white); border: 1.5px solid var(--line); }
 
 /* System diagram: white sheet so the diagram's own white background sits cleanly */
 .diagram {
@@ -360,6 +384,8 @@ footer { background: var(--maroon); color: var(--white); padding: 36px 0 28px; }
 .foot-cols a:hover { color: var(--white); text-decoration: underline; }
 .foot-photo { margin-top: 28px; }
 footer img { margin-top: 28px; border-radius: var(--r); width: 100%; }
+/* Team photo is portrait: crop to a wide band that keeps the faces and the vehicle */
+footer img.foot-photo { aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 45%; }
 
 /* ---------- Placeholder counter ---------- */
 .todo-badge {
@@ -389,6 +415,7 @@ footer img { margin-top: 28px; border-radius: var(--r); width: 100%; }
 	.wrap { padding: 0 18px; }
 	section.block { padding: 64px 0; }
 	.grid-2, .grid-3, .gallery { grid-template-columns: 1fr; }
+	.hero { border-width: 8px; }
 	.hero-strip { gap: 6px; }
 	.hero-strip .media-ph { font-size: .7rem; padding: 8px; }
 	.hero-strip .media-ph code { display: none; }
