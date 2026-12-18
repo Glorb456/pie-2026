@@ -262,6 +262,9 @@ img.cad { background: var(--white); border: 1.5px solid var(--line); }
 .timeline .step.final::before { background: var(--maroon); }
 .timeline .meta { font-size: .72rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--maroon); margin-bottom: 6px; }
 .timeline .media-ph { margin-top: 14px; background: var(--box); }
+/* Sprint photos: keep each photo's own shape (some are portrait) at a consistent height */
+.timeline figure { margin-top: 14px; }
+.timeline figure img { width: auto; max-width: 100%; height: auto; max-height: 460px; }
 
 /* ---------- Decision log ---------- */
 .decision { display: grid; grid-template-columns: 1fr 1fr; padding: 0; overflow: hidden; }
