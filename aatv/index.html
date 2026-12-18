@@ -61,7 +61,7 @@
 		<h1 class="mega">AATV</h1>
 
 		<div class="hero-foot">
-			<p class="lede ph">AATV is a remote controlled submarine designed for freshwater. It is controlled with a wireless xbox that connects to a raspberry pi 4.</p>
+			<p class="lede ph">AATV is a remote controlled submarine designed for freshwater. It is controlled with a wireless xbox controller that connects to a raspberry pi 4.</p>
 			<div class="hero-actions">
 				<a class="btn btn-dark" href="#demo">See it in action</a>
 				<a class="btn btn-light" href="#bom">Bill of materials</a>
@@ -98,10 +98,10 @@
 			<div class="card">
 				<h3>Objectives</h3>
 				<ol class="objectives">
-					<li><span class="ph">Objective 1 (e.g., a measurable target you set at the start)</span></li>
-					<li><span class="ph">Objective 2</span></li>
-					<li><span class="ph">Objective 3</span></li>
-					<li><span class="ph">Stretch goal, and whether you reached it</span></li>
+					<li><span class="ph">Objective 1: Create a vehicle that can be wirelessly controlled</span></li>
+					<li><span class="ph">Objective 2: The vehicle must be able to submerge and resurface in the water</span></li>
+					<li><span class="ph">Objective 3: The electronics of this vehicle must be able to survive multiple submersions and resurfaces of the vehicle</span></li>
+					<li><span class="ph">Objective 4: The vehicle must be able to travel a significant distance underwater relative to its length</span></li>
 				</ol>
 			</div>
 		</div>
@@ -222,20 +222,29 @@
 			<div class="step card">
 				<div class="meta">SPRINT 1 · <span class="ph">dates</span></div>
 				<h3>Sprint 1</h3>
-				<p class="ph">Goal for the sprint, what you built or tested, what you learned, and what changed as a result.</p>
-				<div class="media-ph wide"><div><strong>Sprint 1 prototype photo</strong><code>images/sprint1.jpg</code></div></div>
+				<p>We designed and fabricated the first version of the rear endcap, and got a large portion of the electronics inside the actual hull.</p>
+				<figure>
+					<a href="images/sprint1.jpg" target="_blank" rel="noopener"><img src="images/sprint1.jpg" alt="The clear hull on its side with the first rear endcap on, and a protoboard and loose wiring pushed inside" loading="lazy"></a>
+					<figcaption>The v1 rear endcap, with the electronics in the hull for the first time.</figcaption>
+				</figure>
 			</div>
 			<div class="step card">
 				<div class="meta">SPRINT 2 · <span class="ph">dates</span></div>
 				<h3>Sprint 2</h3>
-				<p class="ph">Goal, what you built or tested, what you learned, what changed.</p>
-				<div class="media-ph wide"><div><strong>Sprint 2 prototype photo</strong><code>images/sprint2.jpg</code></div></div>
+				<p>We fabricated the mechanical components in parallel with the electronics. We fitted the working parts of the electrical system inside the final drybox before drilling any of the permanent holes.</p>
+				<figure>
+					<a href="images/sprint2.jpg" target="_blank" rel="noopener"><img src="images/sprint2.jpg" alt="The open drybox holding the LiPo battery and wiring, with a terminal block in front" loading="lazy"></a>
+					<figcaption>A test fit of the working electronics in the final drybox, before any holes were drilled.</figcaption>
+				</figure>
 			</div>
 			<div class="step card">
 				<div class="meta">SPRINT 3 · <span class="ph">dates</span></div>
 				<h3>Sprint 3</h3>
-				<p class="ph">Goal, what you built or tested, what you learned, what changed.</p>
-				<div class="media-ph wide"><div><strong>Sprint 3 prototype photo</strong><code>images/sprint3.jpg</code></div></div>
+				<p>We designed and fabricated the final version of the drybox attachment, and fitted the electrical components into the drybox.</p>
+				<figure>
+					<a href="images/sprint3.jpg" target="_blank" rel="noopener"><img src="images/sprint3.jpg" alt="The packed drybox, with its fuse and cable glands, attached to the endcap, with the buoy on the bench behind it" loading="lazy"></a>
+					<figcaption>The final drybox attachment with the electronics inside. The buoy is in the background.</figcaption>
+				</figure>
 			</div>
 			<div class="step card final">
 				<div class="meta">FINAL · <span class="ph">dates</span></div>
@@ -252,36 +261,24 @@
 				<figcaption><span class="step-n">1</span>The first power harness: the waterproof switch, an inline fuse, the battery connector, and a terminal block.</figcaption>
 			</figure>
 			<figure>
-				<a href="images/build-2.jpg" target="_blank" rel="noopener"><img src="images/build-2.jpg" alt="A Raspberry Pi Pico W on a breadboard with jumper wires, resistors, and a transistor in a TO-220 package" loading="lazy"></a>
-				<figcaption><span class="step-n">2</span>The control electronics on a breadboard, built around the Raspberry Pi Pico W.</figcaption>
+				<a href="images/build-2.jpg" target="_blank" rel="noopener"><img src="images/build-2.jpg" alt="A Raspberry Pi Pico on a breadboard with jumper wires, resistors, and a transistor in a TO-220 package" loading="lazy"></a>
+				<figcaption><span class="step-n">2</span>The control electronics on a breadboard, built around the Raspberry Pi Pico.</figcaption>
 			</figure>
 			<figure>
-				<a href="images/build-3.jpg" target="_blank" rel="noopener"><img src="images/build-3.jpg" alt="An open black drybox holding a LiPo battery and wiring, with a terminal block in front" loading="lazy"></a>
-				<figcaption><span class="step-n">3</span>The first fit of the battery and wiring in the drybox.</figcaption>
+				<a href="images/build-3.jpg" target="_blank" rel="noopener"><img src="images/build-3.jpg" alt="Gloved hands pouring epoxy around a bundle of wires passing through a homemade gland" loading="lazy"></a>
+				<figcaption><span class="step-n">3</span>Our attempt at custom cable glands, potting several wires into one gland with epoxy. We couldn't get a good seal between the wires, so we switched to hot glue.</figcaption>
 			</figure>
 			<figure>
-				<a href="images/build-4.jpg" target="_blank" rel="noopener"><img src="images/build-4.jpg" alt="The clear hull on its side with one endcap on, and a protoboard and loose wiring pushed inside" loading="lazy"></a>
-				<figcaption><span class="step-n">4</span>The first fit in the hull: the electronics on a protoboard, with one endcap on.</figcaption>
+				<a href="images/build-4.jpg" target="_blank" rel="noopener"><img src="images/build-4.jpg" alt="The open drybox, now with cable glands, holding a finned voltage converter and wiring, connected through the hull to an endcap" loading="lazy"></a>
+				<figcaption><span class="step-n">4</span>Assembly: the drybox now has cable glands and is wired through the hull to the endcap.</figcaption>
 			</figure>
 			<figure>
-				<a href="images/build-5.jpg" target="_blank" rel="noopener"><img src="images/build-5.jpg" alt="Gloved hands pouring epoxy from a cup around a bundle of wires passing through a small cap" loading="lazy"></a>
-				<figcaption><span class="step-n">5</span>Epoxy potting test on a bundle of wires. This came before we added any cable glands to the drybox.</figcaption>
+				<a href="images/build-5.jpg" target="_blank" rel="noopener"><img src="images/build-5.jpg" alt="A hand holding the empty drybox, packed with paper towel, with several wires sealed into its cable glands" loading="lazy"></a>
+				<figcaption><span class="step-n">5</span>Waterproof test of the drybox and its glands. We sealed several wires into a single gland with hot glue.</figcaption>
 			</figure>
 			<figure>
-				<a href="images/build-6.jpg" target="_blank" rel="noopener"><img src="images/build-6.jpg" alt="The open drybox, now with cable glands, holding a finned voltage converter and wiring, connected through the hull to an endcap" loading="lazy"></a>
-				<figcaption><span class="step-n">6</span>Assembly: the drybox now has cable glands and is wired through the hull to the endcap.</figcaption>
-			</figure>
-			<figure>
-				<a href="images/build-7.jpg" target="_blank" rel="noopener"><img src="images/build-7.jpg" alt="A hand holding an empty drybox with stripped wires coming in through its cable glands" loading="lazy"></a>
-				<figcaption><span class="step-n">7</span>Wires routed in through the drybox's cable glands, ready to be connected.</figcaption>
-			</figure>
-			<figure>
-				<a href="images/build-8.jpg" target="_blank" rel="noopener"><img src="images/build-8.jpg" alt="The Pico W soldered onto a blue protoboard inside the drybox, next to a red leak sensor strip" loading="lazy"></a>
-				<figcaption><span class="step-n">8</span>The Pico soldered onto a protoboard inside the drybox, replacing the breadboard. The leak sensor is on the left.</figcaption>
-			</figure>
-			<figure>
-				<a href="images/build-9.jpg" target="_blank" rel="noopener"><img src="images/build-9.jpg" alt="The packed drybox, with its fuse and cable glands, mounted to the endcap before the hull is sealed" loading="lazy"></a>
-				<figcaption><span class="step-n">9</span>Before sealing: the packed drybox, with its fuse and glands, mounted to the endcap.</figcaption>
+				<a href="images/build-6.jpg" target="_blank" rel="noopener"><img src="images/build-6.jpg" alt="The Raspberry Pi Pico soldered onto a blue protoboard inside the drybox, next to a red leak sensor strip" loading="lazy"></a>
+				<figcaption><span class="step-n">6</span>The Pico soldered onto a protoboard inside the drybox, replacing the breadboard. The leak sensor is on the left.</figcaption>
 			</figure>
 		</div>
 
