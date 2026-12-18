@@ -183,19 +183,15 @@
 			</div>
 			<div class="card">
 				<h3>Control &amp; sensing</h3>
-				<p>The Raspberry Pi Pico inside the vehicle drives everything that moves. It sends 50 Hz servo-style pulses to four servos and the thruster speed controller. It switches the bilge pump through a logic-level MOSFET. Our design also has a solenoid valve on a second MOSFET, but the valve is not in the final vehicle. It also holds the safety rules and stops the vehicle if commands stop arriving. It gets its commands from the Raspberry Pi over a 10 ft USB cable. That cable also powers it. Sensing is a leak sensor and a battery monitor. The leak sensor works. The battery monitor is an ADS1115 reading the battery's balance lead. It is not part of the vehicle firmware yet.</p>
-			</div>
-			<div class="card">
-				<h3>Hull &amp; sealing</h3>
-				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+				<p>The Raspberry Pi Pico controls all actuators using MOSFETs and PWM. It gets its commands and power from the Raspberry Pi through a 10 ft USB cable. Sensing is a leak sensor and a battery monitor.</p>
 			</div>
 			<div class="card">
 				<h3>Software</h3>
-				<p>Three small programs pass one line of text along a chain. A Python program on the operator's laptop reads the controller and builds a command line. A Python program on the Raspberry Pi 3B on the buoy relays each line to the Pico. MicroPython firmware on the Pico checks the line and sets the outputs. The Pico sends a status line back along the same path twice a second.</p>
+				<p>Three small programs pass one line of text along a chain. MicroPython firmware on the Pico checks the line and sets the outputs.</p>
 			</div>
 			<div class="card">
 				<h3>Operator interface</h3>
-				<p>A wired Xbox Series X controller plugs into the laptop. The left stick drives the thruster. The right stick moves the rudders and elevators. The triggers run the pump and the valve, although the valve is not in the final vehicle. The bumpers arm the vehicle or trigger an emergency ascent. The laptop's terminal shows the Pico's live status line.</p>
+				<p>A wired Xbox Series X controller plugs into the laptop while the left stick drives the thruster. The right stick moves the rudders and elevators. The triggers run the pump and the valve, although the valve is not in the final vehicle. The bumpers arm the vehicle or trigger an emergency ascent. The laptop's terminal shows the Pico's live status line.</p>
 			</div>
 		</div>
 	</div>
