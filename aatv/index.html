@@ -61,7 +61,7 @@
 		<h1 class="mega">AATV</h1>
 
 		<div class="hero-foot">
-			<p class="lede ph">AATV is a remote controlled submarine designed for freshwater. It is controlled with a wireless xbox controller that connects to a raspberry pi 4.</p>
+			<p class="lede">AATV is a remote controlled submarine designed for freshwater. It is controlled with an Xbox controller wired to a laptop, which connects to a Raspberry Pi 3B over Bluetooth.</p>
 			<div class="hero-actions">
 				<a class="btn btn-dark" href="#demo">See it in action</a>
 				<a class="btn btn-light" href="#bom">Bill of materials</a>
@@ -92,16 +92,16 @@
 
 		<div class="grid-2 reveal">
 			<div class="stack">
-				<p class="ph">The AA-TV started out as a project that would combine a remote controlled car, boat, and submarine into a single vehicle. That is where the name comes from, Amphibious All Terrain Vehicle. However when we started getting the specs and prices for the components we would need for both the boat and car funcitonality, we decided to downscope into just a submarine, which proved to be a signficiant task on its own. In its current iteration, it has a thruster in the back for forward movement, four servos that control ascent, descent, and turning, and a controllable bilge pump on the inside to pump water out of the hull.</p>
-				<p class="ph">Our idea came from a remote controlled car-boat toy we saw on amazon that we wanted to replicate. Additionally, there are some underwater robotics initiatives here at Olin, and we knew we would have great access to helpful components and support form professors with knowledge in the field.</p>
+				<p>The AA-TV started out as a project that would combine a remote controlled car, boat, and submarine into a single vehicle. That is where the name comes from: Amphibious All Terrain Vehicle. However, when we started getting the specs and prices for the components we would need for both the boat and car functionality, we decided to downscope into just a submarine, which proved to be a significant task on its own. In its current iteration, it has a thruster in the back for forward movement, four servos that control ascent, descent, and turning, and a controllable bilge pump on the inside to pump water out of the hull.</p>
+				<p>Our idea came from a remote controlled car-boat toy we saw on Amazon that we wanted to replicate. Additionally, there are some underwater robotics initiatives here at Olin, and we knew we would have great access to helpful components and support from professors with knowledge in the field.</p>
 			</div>
 			<div class="card">
 				<h3>Objectives</h3>
 				<ol class="objectives">
-					<li><span class="ph">Objective 1: Create a vehicle that can be wirelessly controlled</span></li>
-					<li><span class="ph">Objective 2: The vehicle must be able to submerge and resurface in the water</span></li>
-					<li><span class="ph">Objective 3: The electronics of this vehicle must be able to survive multiple submersions and resurfaces of the vehicle</span></li>
-					<li><span class="ph">Objective 4: The vehicle must be able to travel a significant distance underwater relative to its length</span></li>
+					<li><span>Create a vehicle that can be wirelessly controlled</span></li>
+					<li><span>The vehicle must be able to submerge and resurface in the water</span></li>
+					<li><span>The electronics of this vehicle must be able to survive multiple submersions and resurfaces of the vehicle</span></li>
+					<li><span>The vehicle must be able to travel a significant distance underwater relative to its length</span></li>
 				</ol>
 			</div>
 		</div>
@@ -120,14 +120,8 @@
 		</div>
 
 		<figure class="reveal">
-			<!--
-				YouTube:  <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="AATV demo" allowfullscreen></iframe>
-				Local:    <video src="images/demo.mp4" controls playsinline poster="images/demo-poster.jpg"></video>
-			-->
-			<div class="media-ph wide">
-				<div><strong>Hero video: final system running</strong>Swap for an &lt;iframe&gt; or &lt;video&gt; (see comment)</div>
-			</div>
-			<figcaption class="ph">Caption: where/when was this filmed, and what is the vehicle doing in this clip?</figcaption>
+			<video src="images/demo.mp4" controls playsinline preload="metadata" poster="images/demo-poster.jpg" aria-label="Pond test of the AATV, tethered to its surface buoy"></video>
+			<figcaption>A pond test of the final vehicle on its tether to the surface buoy. It moves a little under its own power, but not far compared to its length. The zoomed-in shots show that all of the actuators still work.</figcaption>
 		</figure>
 
 		<div class="gallery reveal">
@@ -174,7 +168,7 @@
 			<a href="images/system-diagram.png" target="_blank" rel="noopener" title="Open full size">
 				<img src="images/system-diagram.png" alt="AATV system diagram showing energy and data flow">
 			</a>
-			<figcaption>Note that future iterations will include a solenoid valve and a 24 volt stepper</figcaption>
+			<figcaption>Note that future iterations will include a solenoid valve and a 24 volt stepper.</figcaption>
 		</figure>
 
 		<div class="subhead">Subsystems</div>
@@ -189,7 +183,7 @@
 			</div>
 			<div class="card">
 				<h3>Control &amp; sensing</h3>
-				<p>The Raspberry Pi Pico inside the vehicle drives everything that moves. It sends 50 Hz servo-style pulses to four servos and the thruster speed controller. It switches the bilge pump and solenoid valve through two logic-level MOSFETs. It also holds the safety rules and stops the vehicle if commands stop arriving. It gets its commands from the Raspberry Pi over a 10 ft USB cable. That cable also powers it. Sensing is a leak sensor and a battery monitor. The leak sensor works. The battery monitor is an ADS1115 reading the battery's balance lead. It is not part of the vehicle firmware yet.</p>
+				<p>The Raspberry Pi Pico inside the vehicle drives everything that moves. It sends 50 Hz servo-style pulses to four servos and the thruster speed controller. It switches the bilge pump through a logic-level MOSFET. Our design also has a solenoid valve on a second MOSFET, but the valve is not in the final vehicle. It also holds the safety rules and stops the vehicle if commands stop arriving. It gets its commands from the Raspberry Pi over a 10 ft USB cable. That cable also powers it. Sensing is a leak sensor and a battery monitor. The leak sensor works. The battery monitor is an ADS1115 reading the battery's balance lead. It is not part of the vehicle firmware yet.</p>
 			</div>
 			<div class="card">
 				<h3>Hull &amp; sealing</h3>
@@ -201,7 +195,7 @@
 			</div>
 			<div class="card">
 				<h3>Operator interface</h3>
-				<p>A wired Xbox Series X controller plugs into the laptop. The left stick drives the thruster. The right stick moves the rudders and elevators. The triggers run the valve and pump. The bumpers arm the vehicle or trigger an emergency ascent. The laptop's terminal shows the Pico's live status line.</p>
+				<p>A wired Xbox Series X controller plugs into the laptop. The left stick drives the thruster. The right stick moves the rudders and elevators. The triggers run the pump and the valve, although the valve is not in the final vehicle. The bumpers arm the vehicle or trigger an emergency ascent. The laptop's terminal shows the Pico's live status line.</p>
 			</div>
 		</div>
 	</div>
@@ -292,19 +286,19 @@
 		<div class="stack reveal">
 			<article class="card decision">
 				<header>
-					<h3>Decision: <span class="ph">electronic waterproofing</span></h3>
+					<h3>Decision: electronic waterproofing</h3>
 					<div class="tags"><span class="tag">budget</span><span class="tag">time</span></div>
 				</header>
 				<div class="opt">
 					<span class="label">Alternatives considered</span>
-					<p class="ph">Waterproofing with epoxy filled 3D printed gaskets, wire clams, and flextape</p>
+					<p>Waterproofing with epoxy-filled 3D printed gaskets, wire clams, and Flex Tape.</p>
 				</div>
 				<div class="opt chosen">
 					<span class="label">What we chose</span>
-					<p class="ph">Using a dry-box with cable glands, hot glue, and absorptive material to water seal the electronics</p>
+					<p>Using a drybox with cable glands, hot glue, and absorptive material to water seal the electronics.</p>
 				</div>
 				<div class="why">
-					<p class="ph">The epoxy 3d printed gasket wasn’t waterproof, the wire clam did not fit the size of our wires, and flex tape would be too permanent (we need to take the dry-box on/off regularly to recharge the batteries)</p>
+					<p>The epoxy 3D printed gasket wasn’t waterproof, the wire clam did not fit the size of our wires, and Flex Tape would be too permanent (we need to take the drybox on and off regularly to recharge the batteries).</p>
 				</div>
 			</article>
 
@@ -319,10 +313,10 @@
 				</div>
 				<div class="opt chosen">
 					<span class="label">What we chose</span>
-					<p>The Pi only relays commands. A Pico in the vehicle makes the servo pulses and switches the pump and valve.</p>
+					<p>The Pi only relays commands. A Pico in the vehicle makes the servo pulses and switches the pump.</p>
 				</div>
 				<div class="why">
-					<p>Linux on the Pi is not a real-time system. Timing-critical pulses are better made by a microcontroller. The Pico also fails safe on its own. It is powered over the USB cable, so if the cable is lost it loses power. The MOSFET gates are held low by pull-down resistors, so the pump stays off and the valve stays closed. The speed controller stops when its signal disappears. If the cable stays connected but the commands stop, the firmware does the same after half a second. The Pi is also a poor fit for driving motors and servos directly. It has only two hardware PWM channels, and we need five pulse outputs: four servos and the thruster speed controller. A microcontroller is the usual choice for that job, so the Pico drives the vehicle and the Pi handles the link to the operator.</p>
+					<p>Linux on the Pi is not a real-time system. Timing-critical pulses are better made by a microcontroller. The Pico also fails safe on its own. It is powered over the USB cable, so if the cable is lost it loses power. The MOSFET gates are held low by pull-down resistors, so the pump stays off. The speed controller stops when its signal disappears. If the cable stays connected but the commands stop, the firmware does the same after half a second. The Pi is also a poor fit for driving motors and servos directly. It has only two hardware PWM channels, and we need five pulse outputs: four servos and the thruster speed controller. A microcontroller is the usual choice for that job, so the Pico drives the vehicle and the Pi handles the link to the operator.</p>
 				</div>
 			</article>
 
@@ -388,6 +382,13 @@
 			</figure>
 		</div>
 
+		<div class="grid-2 reveal" style="margin-top:28px">
+			<figure>
+				<a href="images/cad-buoy.png" target="_blank" rel="noopener"><img class="cad" src="images/cad-buoy.png" alt="CAD render of the surface buoy: a box with clear panels mounted on a frame that sits on four foam floats" loading="lazy"></a>
+				<figcaption>The surface buoy in CAD. The box on top holds the Raspberry Pi 3B, and the frame sits on four foam floats.</figcaption>
+			</figure>
+		</div>
+
 		<div class="grid-2 photo-pair reveal" style="margin-top:28px">
 			<figure>
 				<img src="images/hull-bench.jpg" alt="The assembled AATV hull on a workbench: a clear tube between two white printed endcaps, with internals visible">
@@ -449,7 +450,7 @@
 
 		<figure class="reveal">
     	<img src="images/wiring_diagram.png" alt="Full wiring diagram">
-    	<figcaption class="ph">This wiring diagram is for non-soldered components. The arch signifies that the two wires aren't connected. The servo's green wire is positive, white is negative, and yellow is signal.</figcaption>
+    	<figcaption>This wiring diagram is for non-soldered components. The arch signifies that the two wires aren't connected. The servo's green wire is positive, white is negative, and yellow is signal.</figcaption>
 		</figure>
 
 		<!-- <figure class="reveal">
@@ -469,7 +470,7 @@
 					<tr><td>7.5 V servo rail</td><td>Buck converter, 20 A</td><td>1000 µF bulk cap at output</td><td>Savox SW-1250MG ×2, Hitec DB777WP ×2</td></tr>
 					<tr><td>12 V pump rail</td><td>12 V, 3 A</td><td>F2 (2.5 A)</td><td>Rule bilge pump (switched by Q1)</td></tr>
 					<tr><td>Thruster</td><td>12 V bus</td><td>F3</td><td>Diamond Dynamics thruster, 5–13 A</td></tr>
-					<tr><td>Compute</td><td>Anker USB battery pack</td><td>n/a (isolated)</td><td>Raspberry Pi 4 → Pico over USB</td></tr>
+					<tr><td>Compute</td><td>Anker USB battery pack</td><td>n/a (isolated)</td><td>Raspberry Pi 3B → Pico over USB</td></tr>
 				</tbody>
 			</table>
 		</div>
@@ -477,7 +478,7 @@
 		<div class="grid-2 reveal" style="margin-top:28px">
 			<div class="card">
 				<h3>Switching board (U6)</h3>
-				<p > Since the 12V pump has no signal wire, it is controlled by a MOSFET switch that connects to the raspberry pi pico.</p>
+				<p>Since the 12 V pump has no signal wire, it is controlled by a MOSFET switch that connects to the Raspberry Pi Pico.</p>
 			</div>
 			<div class="card">
 				<h3>Battery monitoring</h3>
@@ -486,7 +487,7 @@
 			</div>
 			<div class="card">
 				<h3>Sensors</h3>
-				<p><b>Leak sensor.</b> This Arduino-style three-pin water sensor (signal, +, -) is powered from the Pico's 3.3 V pin, so its signal can not exceed the Pico's digital input limit.</p>
+				<p><b>Leak sensor.</b> This Arduino-style three-pin water sensor (signal, +, -) is powered from the Pico's 3.3 V pin, so its signal cannot exceed the Pico's digital input limit.</p>
 			</div>
 			<div class="card">
 				<h3>Wiring &amp; harnessing</h3>
@@ -513,9 +514,9 @@
 					</tfoot>
 				</table>
 			</div>
-			<p><strong>Converter and fuse checks.</strong> The battery has a 30 A fuse because the maximum current draw is around 13.9 A. Additionally, the pump has a 3 A fuse as per its data sheet.</p>
-			<p><strong>Battery and expected runtime.</strong> Usable runtime when thrust is 80% and all other systems are at full power is approximately (45.88 Wh/162.75 W) = 16.9 minutes.The Raspberry Pi 4 is powered by its separate battery pack, so it is excluded.</p>
-			<p><strong>Voltage-divider calculations.</strong> For each tap, V<sub>out</sub> = V<sub>tap</sub> × R<sub>bottom</sub> / (R<sub>top</sub> + R<sub>bottom</sub>). The 100 kΩ / 200 kΩ, 200 kΩ / 100 kΩ, and 100 kΩ / 30 kΩ top/bottom dividers produce about 2.80 V, 2.80 V, and 2.91 V. These voltages are ideal for the raspberry pico to recieve.</p>
+			<p><strong>Converter and fuse checks.</strong> The battery has a 30 A fuse because the maximum current draw is around 13.9 A. Additionally, the pump has a 2.5 A fuse as per its data sheet.</p>
+			<p><strong>Battery and expected runtime.</strong> Usable runtime when thrust is 80% and all other systems are at full power is approximately (45.88 Wh/162.75 W) = 16.9 minutes. The Raspberry Pi 3B is powered by its separate battery pack, so it is excluded.</p>
+			<p><strong>Voltage-divider calculations.</strong> For each tap, V<sub>out</sub> = V<sub>tap</sub> × R<sub>bottom</sub> / (R<sub>top</sub> + R<sub>bottom</sub>). The 100 kΩ / 200 kΩ, 200 kΩ / 100 kΩ, and 100 kΩ / 30 kΩ top/bottom dividers produce about 2.80 V, 2.80 V, and 2.91 V. These voltages are ideal for the Raspberry Pi Pico to receive.</p>
 		</div>
 	</div>
 </section>
@@ -672,7 +673,7 @@
 				</tbody>
 
 				<tbody data-group="Power">
-					<tr data-source="purchased" data-unit="20.89" data-qty="1"><td>Battery pack</td><td class="desc">Raspberry Pi 4 power</td><td class="pn">B0D5CLSMFB</td><td class="links"><a href="https://www.amazon.com/Anker-Portable-Charger-PowerIQ-Battery/dp/B0D5CLSMFB">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="20.89" data-qty="1"><td>Battery pack</td><td class="desc">Raspberry Pi 3B power</td><td class="pn">B0D5CLSMFB</td><td class="links"><a href="https://www.amazon.com/Anker-Portable-Charger-PowerIQ-Battery/dp/B0D5CLSMFB">Amazon</a></td></tr>
 					<tr data-source="purchased" data-unit="12" data-qty="1"><td>Battery</td><td class="desc">Main power</td><td class="pn"></td><td class="links"><a href="https://lilianne.badsaede.com/index.php?route=product/product&product_id=216418365">Supplier</a></td></tr>
 					<tr data-source="purchased" data-unit="23.99" data-qty="1"><td>Buck converter 7.5 V 20 A</td><td class="desc">Voltage step-down</td><td class="pn">WSOLDMA</td><td class="links"><a href="https://a.co/d/06rSrVbq">Amazon</a></td></tr>
 					<tr data-source="purchased" data-unit="7.29" data-qty="1"><td>Fuses and holders</td><td class="desc">Waterproof fuse holders and fuses; gauge 12</td><td class="pn">B0D7D25G62</td><td class="links"><a href="https://www.amazon.com/Upgraded-Waterproof-Standard-YNZDRWA-Holders/dp/B0D7D25G62">Amazon</a></td></tr>
@@ -709,7 +710,7 @@
 					<tr data-source="purchased" data-unit="7.79" data-qty="1"><td>Large drybox</td><td class="desc">Holds all electronics; 200 × 120 × 75 mm</td><td class="pn">B0DX767NP3</td><td class="links"><a href="https://www.amazon.com/Otdorpatio-Electrical-Waterproof-Electronic-200x120x75mm/dp/B0DX767NP3">Amazon</a></td></tr>
 					<tr data-source="owned" data-est="8.99" data-qty="1"><td>Small drybox on buoy</td><td class="desc">Buoy enclosure</td><td class="pn"></td><td class="links"><a href="https://www.amazon.com/Plastic-Containers-Rectangle-Organizer-Collecting/dp/B0D3LT6Z6K">Amazon</a></td></tr>
 					<tr data-source="purchased" data-unit="6.97" data-qty="1"><td>Hot glue</td><td class="desc">Water seal</td><td class="pn">GT10</td><td class="links"><a href="https://www.homedepot.com/p/304678703">Home Depot</a></td></tr>
-					<tr data-source="purchased" data-unit="19.99" data-qty="1"><td>PETG</td><td class="desc">Endcap material</td><td class="pn"></td><td class="links"><a href="https://www.amazon.com/Creality-Filament-Enhanced-Toughness-Accuracy/dp/B0FJ1HVTWG">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="19.99" data-qty="1"><td>PLA filament</td><td class="desc">Gasket and endcap material</td><td class="pn"></td><td class="links"><a href="https://www.amazon.com/Creality-Filament-Enhanced-Toughness-Accuracy/dp/B0FJ1HVTWG">Amazon</a></td></tr>
 					<tr data-source="purchased" data-unit="4.99" data-qty="1"><td>Rescue Tape</td><td class="desc">Waterproofing</td><td class="pn"></td><td class="links"><a href="https://www.acehardware.com/departments/lighting-and-electrical/cable-management-cable-ties-and-electrical-tape/electrical-tape/1015455">Ace Hardware</a></td></tr>
 				</tbody>
 
@@ -744,29 +745,29 @@
 
 		<div class="team reveal">
 			<div class="member">
-				<div class="media-ph"><div><strong>Photo</strong></div></div>
-				<b class="ph">Siddhant</b>
-				<small class="ph">Project Maneger, Electrical Integration</small>
+				<img src="images/team-siddhant.jpg" alt="Siddhant" loading="lazy">
+				<b>Siddhant</b>
+				<small>Project Manager, Electrical Integration</small>
 			</div>
 			<div class="member">
-				<div class="media-ph"><div><strong>Photo</strong></div></div>
-				<b class="ph">Jack</b>
-				<small class="ph">Technical Documentation, Integration</small>
+				<img src="images/team-jack.jpg" alt="Jack" loading="lazy">
+				<b>Jack</b>
+				<small>Technical Documentation, Integration</small>
 			</div>
 			<div class="member">
-				<div class="media-ph"><div><strong>Photo</strong></div></div>
-				<b class="ph">Jason</b>
-				<small class="ph">Mechanical Design, Submersion Engineer</small>
+				<img src="images/team-jason.jpg" alt="Jason" loading="lazy">
+				<b>Jason</b>
+				<small>Mechanical Design, Submersion Engineer</small>
 			</div>
 			<div class="member">
-				<div class="media-ph"><div><strong>Photo</strong></div></div>
-				<b class="ph">Geraldo</b>
-				<small class="ph">Mechanical Design, Fluids Engineer</small>
+				<img src="images/team-geraldo.jpg" alt="Geraldo" loading="lazy">
+				<b>Geraldo</b>
+				<small>Mechanical Design, Fluids Engineer</small>
 			</div>
 			<div class="member">
-				<div class="media-ph"><div><strong>Photo</strong></div></div>
-				<b class="ph">Duc</b>
-				<small class="ph">Software Engineer, Electrical Fabrication</small>
+				<img src="images/team-duc.jpg" alt="Duc" loading="lazy">
+				<b>Duc</b>
+				<small>Software Engineer, Electrical Fabrication</small>
 			</div>
 		</div>
 
