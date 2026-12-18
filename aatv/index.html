@@ -462,9 +462,8 @@
 				</thead>
 				<tbody>
 					<tr><td>Main battery</td><td>Zeee 3S LiPo, 5200 mAh</td><td>Main fuse F1 → kill switch</td><td>Bus bars → all high-current loads</td></tr>
-					<tr><td>12 V bus</td><td>Battery via bus bars</td><td>F3</td><td>Solenoid valve (switched by Q2)</td></tr>
 					<tr><td>7.5 V servo rail</td><td>Buck converter, 20 A</td><td>1000 µF bulk cap at output</td><td>Savox SW-1250MG ×2, Hitec DB777WP ×2</td></tr>
-					<tr><td>24 V pump rail</td><td>12 → 24 V boost, 3 A</td><td>F2 (2.5 A)</td><td>Rule bilge pump (switched by Q1)</td></tr>
+					<tr><td>12 V pump rail</td><td>12 V, 3 A</td><td>F2 (2.5 A)</td><td>Rule bilge pump (switched by Q1)</td></tr>
 					<tr><td>Thruster</td><td>12 V bus</td><td>F3</td><td>Diamond Dynamics thruster, 5–13 A</td></tr>
 					<tr><td>Compute</td><td>Anker USB battery pack</td><td>n/a (isolated)</td><td>Raspberry Pi 4 → Pico over USB</td></tr>
 				</tbody>
@@ -474,7 +473,7 @@
 		<div class="grid-2 reveal" style="margin-top:28px">
 			<div class="card">
 				<h3>Switching board (U6)</h3>
-				<p class="ph">Explain the low-side MOSFET switches (Q1, Q2 IRLZ44N) and flyback diodes (D3, D4 1N5822): why logic-level, why Schottky, gate resistor values.</p>
+				<p > Since the 12V pump has no signal wire, it is controlled by a MOSFET switch that connects to the raspberry pi pico.</p>
 			</div>
 			<div class="card">
 				<h3>Battery monitoring</h3>
@@ -483,7 +482,7 @@
 			</div>
 			<div class="card">
 				<h3>Sensors</h3>
-				<p><b>Leak sensor.</b> An Arduino-style three-pin water sensor (signal, +, -) powered from the Pico's 3.3 V pin, not 5 V, so its signal can never exceed the Pico's input limit. A bench script reads it as a digital input. It only reports water after five reads in a row (100 ms), so a splash does not trigger it. It is read on pin GP10, and the on-board LED lights when it detects water. It works.</p>
+				<p><b>Leak sensor.</b> This Arduino-style three-pin water sensor (signal, +, -) is powered from the Pico's 3.3 V pin, so its signal can not exceed the Pico's digital input limit.</p>
 			</div>
 			<div class="card">
 				<h3>Wiring &amp; harnessing</h3>
@@ -500,18 +499,18 @@
 						<tr><th>Load</th><th>Rail</th><th>Budget current</th><th>Load power</th></tr>
 					</thead>
 					<tbody>
-						<tr><td>Bilge pump</td><td>24 V</td><td>1 A</td><td>24 W</td></tr>
+						<tr><td>Bilge pump</td><td>12 V</td><td>1 A</td><td>12 W</td></tr>
 						<tr><td>Thruster</td><td>12 V</td><td>12 A</td><td>144 W</td></tr>
 						<tr><td>Rudder servos ×2</td><td>7.5 V</td><td>0.15 A × 2 = 0.30 A</td><td>2.25 W</td></tr>
 						<tr><td>Elevator servos ×2</td><td>7.5 V</td><td>0.30 A × 2 = 0.60 A</td><td>4.50 W</td></tr>
 					</tbody>
 					<tfoot>
-						<tr><td>Budgeted subtotal</td><td>Multiple rails</td><td>13.9 A summed across rails</td><td>174.75 W</td></tr>
+						<tr><td>Budgeted subtotal</td><td>Multiple rails</td><td>13.9 A summed across rails</td><td>162.75 W</td></tr>
 					</tfoot>
 				</table>
 			</div>
-			<p><strong>Converter and fuse checks.</strong> The 1 A pump load is below the 24 V boost converter's 3 A output rating, and the 0.9 A combined servo budget is below the 7.5 V buck converter's 20 A rating. Check peak and stall currents against the converters' continuous ratings. F2 is listed as 2.5 A on the boost-converter input; a 24 W pump alone needs 2 A from 12 V ideally, before conversion losses or startup current, so verify F2 against the converter and pump specifications. The installed ratings for F1 and F3 are not documented here. Confirm all fuse ratings protect their wiring while tolerating normal startup current before treating the circuit as verified.</p>
-			<p><strong>Battery and expected runtime.</strong> Usable runtime is approximately 15.8 minutes at the 174.75 W budget.The Raspberry Pi is powered by its separate battery pack, so it is excluded.</p>
+			<p><strong>Converter and fuse checks.</strong> The battery has a 30 A fuse because the maximum current draw is around 13.9 A. Additionally, the pump has a 3 A fuse as per its data sheet.</p>
+			<p><strong>Battery and expected runtime.</strong> Usable runtime when thrust is 80% and all other systems are at full power is approximately (45.88 Wh/162.75 W) = 16.9 minutes.The Raspberry Pi 4 is powered by its separate battery pack, so it is excluded.</p>
 			<p><strong>Voltage-divider calculations.</strong> For each tap, V<sub>out</sub> = V<sub>tap</sub> × R<sub>bottom</sub> / (R<sub>top</sub> + R<sub>bottom</sub>). The 100 kΩ / 200 kΩ, 200 kΩ / 100 kΩ, and 100 kΩ / 30 kΩ top/bottom dividers produce about 2.80 V, 2.80 V, and 2.91 V. These voltages are ideal for the raspberry pico to recieve.</p>
 		</div>
 	</div>
