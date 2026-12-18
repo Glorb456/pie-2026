@@ -486,7 +486,7 @@
 			</div>
 			<div class="card">
 				<h3>Sensors</h3>
-				<p><b>Leak sensor.</b> An Arduino-style three-pin water sensor (signal, +, -) powered from the Pico's 3.3 V pin, not 5 V, so its signal can never exceed the Pico's input limit. A bench script reads it as a digital input. It only reports water after five reads in a row (100 ms), so a splash does not trigger it. It is read on pin GP10, and the on-board LED lights when it detects water. It works.</p>
+				<p><b>Leak sensor.</b> This Arduino-style three-pin water sensor (signal, +, -) is powered from the Pico's 3.3 V pin, so its signal can not exceed the Pico's digital input limit.</p>
 			</div>
 			<div class="card">
 				<h3>Wiring &amp; harnessing</h3>
