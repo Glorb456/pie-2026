@@ -143,7 +143,7 @@
 		<div class="grid-2 reveal">
 			<div class="card">
 				<h3>Demonstrated <span class="tag solid">Working</span></h3>
-				<p class="ph">List the behaviours you showed working on demo day.</p>
+				<p class="ph">Demo day was the same day we completed our river test. During the test, the submarine was able to make partial movement within the water while supported on the bottom, since the balance was not quite right. On the actual table bench during the demo, all of the electronics continuied to be functinal and the inside of the drybox was completely dry, meaning our waterproofing had worked.</p>
 			</div>
 			<div class="card">
 				<h3>Not yet working <span class="tag outline">Known issues</span></h3>
@@ -179,7 +179,7 @@
 			</div>
 			<div class="card">
 				<h3>Power</h3>
-				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+				<p class="ph">Our power setup is twofold: One 3s Lipo battery is sealed inside the drybox inside the submarine itself, and one 15W battery pack supplies power to the Raspberry Pi 3b on top of the bouy. We did this separation so we do not have a single power failure point, so we did not have to run another buck/boost and voltage regulator to supply clean power to our main compute board, and so we would not have to run another cable through teh tube going from the submarine to the surface to ensure flexibility.</p>
 			</div>
 			<div class="card">
 				<h3>Control &amp; sensing</h3>
@@ -210,7 +210,7 @@
 
 		<div class="timeline reveal">
 			<div class="step card">
-				<div class="meta">SPRINT 1 · <span class="ph">dates</span></div>
+				<div class="meta">SPRINT 1 · Nov 11</div>
 				<h3>Sprint 1</h3>
 				<p>We designed and fabricated the first version of the rear endcap, and got a large portion of the electronics inside the actual hull.</p>
 				<figure>
@@ -219,7 +219,7 @@
 				</figure>
 			</div>
 			<div class="step card">
-				<div class="meta">SPRINT 2 · <span class="ph">dates</span></div>
+				<div class="meta">SPRINT 2 · Dec 4</div>
 				<h3>Sprint 2</h3>
 				<p>We fabricated the mechanical components in parallel with the electronics. We fitted the working parts of the electrical system inside the final drybox before drilling any of the permanent holes.</p>
 				<figure>
@@ -228,7 +228,7 @@
 				</figure>
 			</div>
 			<div class="step card">
-				<div class="meta">SPRINT 3 · <span class="ph">dates</span></div>
+				<div class="meta">SPRINT 3 · Demo Day</div>
 				<h3>Sprint 3</h3>
 				<p>We designed and fabricated the final version of the drybox attachment, and fitted the electrical components into the drybox.</p>
 				<figure>
@@ -367,25 +367,25 @@
 			</div>
 		</div>
 
-		<div class="grid-2 reveal">
-			<figure>
-				<a href="images/cad-assembly.png" target="_blank" rel="noopener"><img class="cad" src="images/cad-assembly.png" alt="CAD render of the full AATV assembly: a rounded front endcap with a switch box, a clear hull containing the drybox and bilge pump, and a blue tail ring with four fins"></a>
-				<figcaption>The full assembly in CAD. The front endcap carries the power switch. The clear hull holds the drybox and bilge pump. The tail ring carries four servo-driven fins.</figcaption>
-			</figure>
+		<figure class="diagram reveal">
+			<a href="images/mechanical-diagram.png" target="_blank" rel="noopener" title="Open full size">
+				<img src="images/mechanical-diagram.png" alt="Labeled CAD of the AATV: killswitch, front endcap, front gasket, electronics drybox, internal weights, water pump, rear gasket, rear endcap, and elevator and rudder fins">
+			</a>
+			<figcaption>Labeled mechanical diagram of the full assembly.</figcaption>
+		</figure>
+
+		<div class="grid-3 reveal" style="margin-top:28px">
 			<figure>
 				<a href="images/cad-exploded.png" target="_blank" rel="noopener"><img class="cad" src="images/cad-exploded.png" alt="Exploded CAD view of the AATV showing the tail ring, rear bulkhead with servos and fins, hull tube, drybox, bilge pump, front endcap, and switch box"></a>
 				<figcaption>Exploded view: the tail ring, the rear bulkhead with its servos and fins, the hull tube, the drybox, and the front endcap with its switch.</figcaption>
 			</figure>
-		</div>
-
-		<div class="grid-2 reveal" style="margin-top:28px">
-			<figure>
-				<a href="images/cad-buoy.png" target="_blank" rel="noopener"><img class="cad" src="images/cad-buoy.png" alt="CAD render of the surface buoy: a box with clear panels mounted on a frame that sits on four foam floats" loading="lazy"></a>
-				<figcaption>The surface buoy in CAD. The box on top holds the Raspberry Pi 3B, and the frame sits on four foam floats.</figcaption>
-			</figure>
 			<figure>
 				<a href="images/cad-section.jpg" target="_blank" rel="noopener"><img class="cad" src="images/cad-section.jpg" alt="CAD cross-section of the AATV hull showing the front endcap, the drybox inside the polycarbonate tube, and the rear section with its servos" loading="lazy"></a>
 				<figcaption>Cross-section of the hull in CAD: the front endcap, the drybox inside the tube, and the rear section with its servos.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/cad-buoy.png" target="_blank" rel="noopener"><img class="cad" src="images/cad-buoy.png" alt="CAD render of the surface buoy: a box with clear panels mounted on a frame that sits on four foam floats" loading="lazy"></a>
+				<figcaption>The surface buoy in CAD. The box on top holds the Raspberry Pi 3B, and the frame sits on four foam floats.</figcaption>
 			</figure>
 		</div>
 
