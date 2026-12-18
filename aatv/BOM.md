@@ -33,7 +33,6 @@
 | ADS1115 breakout | $7.99 USD | 1 | $7.99 USD | Electrical | BMS ADC | [Amazon](https://www.amazon.com/Converter-Precision-Development-Programmable-Amplifier/dp/B0DZSP4CG8) |
 | Tubing for bilge pump | $15.00 USD | 1 | $15.00 USD | Mechanical | Buoyancy control | [Amazon](https://www.amazon.com/gp/product/B09PN74Y2B) |
 | 3S LiPo balance charger | $16.99 USD | 1 | $16.99 USD | Electrical | Charges 2S-4S LiPo batteries; 5 A or more; JST-XH balance lead | [Amazon](https://www.amazon.com/SSUPCHG-Battery-Charger-Balance-Chargers/dp/B0FPDJP4GK) |
-| Large polycarbonate tube | $110.98 USD | 1 | $110.98 USD | Mechanical | Hull; alternative to injection molding; keep the build under $900 | [Plastic-Craft](https://plastic-craft.com/product/polycarbonate-clear-round-tube/) |
 | Raspberry Pi 4 | $67.50 USD | 1 | $67.50 USD | Electrical | Computation | [PiShop](https://www.pishop.us/product/raspberry-pi-4-model-b-2gb/) |
 | Rescue Tape | $4.99 USD | 1 | $4.99 USD | Mechanical | Waterproofing | [Ace Hardware](https://www.acehardware.com/departments/lighting-and-electrical/cable-management-cable-ties-and-electrical-tape/electrical-tape/1015455) |
 | Flex Tape epoxy | $7.99 USD | 1 | $7.99 USD | Mechanical | Waterproofing | [Flex Seal](https://flexsealproducts.com/products/extreme-liquid-epoxy) |

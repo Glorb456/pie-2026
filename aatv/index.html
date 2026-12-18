@@ -415,7 +415,7 @@
 			</div>
 			<div class="card">
 				<h3>Buoyancy &amp; ballast</h3>
-				<p class="ph">Foam tubes, water bladder, pump/valve layout. Include your buoyancy/mass calculation.</p>
+				<p class="ph"> Water passively diffuses into the submarine via cracks in the ballast tank (clear tube). Water is then pumped out with the bilge pump. The bilge pump removes water faster than water leaks in. When the bilge is on, the submarine's buoyancy is greater than gravity (it floats). When the pump is off, the subamrine's buoyancy force is less than gravity, causing it to sink. </p>
 			</div>
 			<div class="card">
 				<h3>Actuators &amp; mounting</h3>
@@ -425,7 +425,8 @@
 
 		<div class="callout reveal">
 			<h4>Analysis</h4>
-			<p class="ph">Show any mechanical analysis: buoyancy balance, centre of mass vs. centre of buoyancy, O-ring squeeze, depth/pressure rating, thrust estimates. Equations, numbers, or screenshots of spreadsheets are all fine.</p>
+				<p class="ph">Acceleration can be determined by examining net forces on the submarine. The submarine’s system includes the submarine body, the servos, and the fins. The linear acceleration of the submarine is equivalent to the net force of the submarine divided by its mass. The submarine’s gravitational force is its mass (m) multiplied by Earth’s gravitational constant (g). Buoyancy is the force of  the water being displaced, which is based on the volume of the submarine. Thrust is the force provided by the thruster. After running CFD analysis, the submarine's inertial drag coefficient was determined to be 0.397</p>
+			<p class="ph">.</p>
 		</div>
 
 		<p class="reveal"><span class="ph">Link to CAD files (Onshape / GrabCAD / repo)</span></p>
@@ -444,8 +445,12 @@
 		</div>
 
 		<figure class="reveal">
-			<div class="media-ph wide"><div><strong>Full schematic</strong>KiCad export or clean hand drawing<br><code>images/schematic.png</code></div></div>
-			<figcaption class="ph">Caption. Reference designators (F1–F3, Q1–Q2, D3–D4, U6, G3–G4) should match the BOM.</figcaption>
+			<div class="card">
+				<h3>KiCad schematic</h3>
+				<p>Download the full AATV KiCad schematic as a PDF.</p>
+				<a class="btn btn-dark" href="kicad-schematic-v14.pdf" download>Download KiCad schematic</a>
+			</div>
+			<figcaption>Reference designators F1–F3, Q1–Q2, D3–D4, U6, and G3–G4 match the electrical system and BOM.</figcaption>
 		</figure>
 
 		<figure class="reveal">
