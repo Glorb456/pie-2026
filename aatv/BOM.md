@@ -41,7 +41,7 @@
 
 #### Owned parts
 
-| Component Name | Listed Cost | Quantity | Final Cost | Type | Use / Description | Link |
+| Component Name | Listed Cost | Quantity | Final Cost | Type s| Use / Description | Link |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Savox servos | $81.54 USD | 2 | $163.08 USD | Both | Digital waterproof servos | [Savox](https://savox-servo.com/en/product/SW-1250MG/savox-servo-sw-1250mg-digital-high-voltage-coreless-motor-waterproof-metal-gear) |
 | Hitec servos | $121.18 USD | 2 | $242.36 USD | Both | Digital waterproof servos | [eBay](https://www.ebay.com/itm/137985117764) |
