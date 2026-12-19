@@ -143,11 +143,11 @@
 		<div class="grid-2 reveal">
 			<div class="card">
 				<h3>Demonstrated <span class="tag solid">Working</span></h3>
-				<p class="ph">List the behaviours you showed working on demo day.</p>
+				<p>Demo day was the same day we completed our river test. During the test, the submarine was able to make partial movement within the water while supported on the bottom, since the balance was not quite right. On the actual table bench during the demo, all of the electronics continued to be functional and the inside of the drybox was completely dry, meaning our waterproofing had worked.</p>
 			</div>
 			<div class="card">
 				<h3>Not yet working <span class="tag outline">Known issues</span></h3>
-				<p class="ph">If anything couldn't be demonstrated, show your last integrated prototype and explain what you suspect the problem is. Delete this card if everything worked.</p>
+				<p>Right before demonstration day, our power bank or Raspberry Pi 3B started malfunctioning, and its wireless functionality had diminished. For this reason we needed to use an ethernet cable from the computer to the buoy, limiting its range. Debris and vegetation also kept getting in the thruster, not allowing it to move efficiently. Finally, the weight distribution made it so that the front pointed up while the rear pointed down, further diminishing movement.</p>
 			</div>
 		</div>
 	</div>
@@ -179,7 +179,7 @@
 			</div>
 			<div class="card">
 				<h3>Power</h3>
-				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+				<p>Our power setup is twofold: One 3S LiPo battery is sealed inside the drybox inside the submarine itself, and one 15W battery pack supplies power to the Raspberry Pi 3B on top of the buoy. We did this separation so we do not have a single power failure point, so we did not have to run another buck/boost and voltage regulator to supply clean power to our main compute board, and so we would not have to run another cable through the tube going from the submarine to the surface to ensure flexibility.</p>
 			</div>
 			<div class="card">
 				<h3>Control &amp; sensing</h3>
@@ -210,7 +210,7 @@
 
 		<div class="timeline reveal">
 			<div class="step card">
-				<div class="meta">SPRINT 1 · <span class="ph">dates</span></div>
+				<div class="meta">SPRINT 1 · Nov 11</div>
 				<h3>Sprint 1</h3>
 				<p>We designed and fabricated the first version of the rear endcap, and got a large portion of the electronics inside the actual hull.</p>
 				<figure>
@@ -219,7 +219,7 @@
 				</figure>
 			</div>
 			<div class="step card">
-				<div class="meta">SPRINT 2 · <span class="ph">dates</span></div>
+				<div class="meta">SPRINT 2 · Dec 4</div>
 				<h3>Sprint 2</h3>
 				<p>We fabricated the mechanical components in parallel with the electronics. We fitted the working parts of the electrical system inside the final drybox before drilling any of the permanent holes.</p>
 				<figure>
@@ -228,7 +228,7 @@
 				</figure>
 			</div>
 			<div class="step card">
-				<div class="meta">SPRINT 3 · <span class="ph">dates</span></div>
+				<div class="meta">SPRINT 3 · Demo Day</div>
 				<h3>Sprint 3</h3>
 				<p>We designed and fabricated the final version of the drybox attachment, and fitted the electrical components into the drybox.</p>
 				<figure>
@@ -237,9 +237,9 @@
 				</figure>
 			</div>
 			<div class="step card final">
-				<div class="meta">FINAL · <span class="ph">dates</span></div>
+				<div class="meta">FINAL · Dec 17</div>
 				<h3>Final integration</h3>
-				<p class="ph">How the final system came together, and what you'd do next with more time.</p>
+				<p>Overall, we are proud of the work we did this semester. Waterproofing behaved as expected, and outside of fixable problems our submarine functioned as intended. </p>
 			</div>
 		</div>
 
@@ -367,25 +367,25 @@
 			</div>
 		</div>
 
-		<div class="grid-2 reveal">
-			<figure>
-				<a href="images/cad-assembly.png" target="_blank" rel="noopener"><img class="cad" src="images/cad-assembly.png" alt="CAD render of the full AATV assembly: a rounded front endcap with a switch box, a clear hull containing the drybox and bilge pump, and a blue tail ring with four fins"></a>
-				<figcaption>The full assembly in CAD. The front endcap carries the power switch. The clear hull holds the drybox and bilge pump. The tail ring carries four servo-driven fins.</figcaption>
-			</figure>
+		<figure class="diagram reveal">
+			<a href="images/mechanical-diagram.png" target="_blank" rel="noopener" title="Open full size">
+				<img src="images/mechanical-diagram.png" alt="Labeled CAD of the AATV: killswitch, front endcap, front gasket, electronics drybox, internal weights, water pump, rear gasket, rear endcap, and elevator and rudder fins">
+			</a>
+			<figcaption>Labeled mechanical diagram of the full assembly.</figcaption>
+		</figure>
+
+		<div class="grid-3 reveal" style="margin-top:28px">
 			<figure>
 				<a href="images/cad-exploded.png" target="_blank" rel="noopener"><img class="cad" src="images/cad-exploded.png" alt="Exploded CAD view of the AATV showing the tail ring, rear bulkhead with servos and fins, hull tube, drybox, bilge pump, front endcap, and switch box"></a>
 				<figcaption>Exploded view: the tail ring, the rear bulkhead with its servos and fins, the hull tube, the drybox, and the front endcap with its switch.</figcaption>
 			</figure>
-		</div>
-
-		<div class="grid-2 reveal" style="margin-top:28px">
-			<figure>
-				<a href="images/cad-buoy.png" target="_blank" rel="noopener"><img class="cad" src="images/cad-buoy.png" alt="CAD render of the surface buoy: a box with clear panels mounted on a frame that sits on four foam floats" loading="lazy"></a>
-				<figcaption>The surface buoy in CAD. The box on top holds the Raspberry Pi 3B, and the frame sits on four foam floats.</figcaption>
-			</figure>
 			<figure>
 				<a href="images/cad-section.jpg" target="_blank" rel="noopener"><img class="cad" src="images/cad-section.jpg" alt="CAD cross-section of the AATV hull showing the front endcap, the drybox inside the polycarbonate tube, and the rear section with its servos" loading="lazy"></a>
 				<figcaption>Cross-section of the hull in CAD: the front endcap, the drybox inside the tube, and the rear section with its servos.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/cad-buoy.png" target="_blank" rel="noopener"><img class="cad" src="images/cad-buoy.png" alt="CAD render of the surface buoy: a box with clear panels mounted on a frame that sits on four foam floats" loading="lazy"></a>
+				<figcaption>The surface buoy in CAD. The box on top holds the Raspberry Pi 3B, and the frame sits on four foam floats.</figcaption>
 			</figure>
 		</div>
 
@@ -496,7 +496,7 @@
 			</div>
 			<div class="card">
 				<h3>Wiring &amp; harnessing</h3>
-				<p class="ph">Wire gauges (14 AWG outer / 20 AWG inner), terminals, how wires pass through the hull.</p>
+				<p>All servo wire harness wires are 14 gauge to protect wires melting from high stall current, and are inserted through the drybox with a special technique with hot glue to fill in gaps between wires into the glands, and on both sides have DuPont connectors. With the pump constantly running and thruster running at ~50% and the servos running on regular intervals, we expect a runtime of ~38 minutes.</p>
 			</div>
 		</div>
 
@@ -547,7 +547,7 @@
 		<div class="grid-2 software-layout reveal" style="margin-top:28px">
 			<figure>
 				<img src="images/software-arch.png" alt="Software architecture diagram showing processes, threads, and message flow">
-				<figcaption class="ph">Caption</figcaption>
+				<figcaption>How the three programs pass commands. The laptop reads the Xbox controller and sends a command line to the Pi over SSH 20 times a second. The Pi forwards each command to the Pico over USB. The Pico checks for a timeout, an emergency, and arming before it sets the outputs, every 10 ms.</figcaption>
 			</figure>
 			<div class="stack">
 				<div class="card">
@@ -568,7 +568,7 @@
 		<div class="subhead">External dependencies</div>
 		<ul class="deps reveal">
 			<li><b>Raspberry Pi OS (Debian, 64-bit), kernel 6.18</b><small>Pi 3B</small></li>
-			<li><b>MicroPython <span class="ph">[CONFIRM: version. Run import sys; print(sys.version) on the Pico.]</span></b><small>Pico</small></li>
+			<li><b>MicroPython v1.29.0</b><small>Pico</small></li>
 			<li><b>Python 3.12 on the laptop, Python 3 on the Pi</b><small>laptop and Pi</small></li>
 			<li><b>pygame 2.6.1 (controller input)</b><small>laptop</small></li>
 			<li><b>pyserial 3.5 (USB serial to the Pico) and mpremote 1.29 (copying files to the Pico)</b><small>Pi and laptop</small></li>
@@ -779,7 +779,14 @@
 		<div class="subhead">Reflection</div>
 		<div class="grid-2 reveal">
 			<p class="ph">What went well as a team? What would you do differently?</p>
-			<p class="ph">Advice for a team trying to rebuild or extend AATV.</p>
+			<div class="card">
+				<h3>Advice for rebuilding or extending AATV</h3>
+				<ol class="objectives">
+					<li>Test assumptions early, especially waterproofing, current calculations, and wire gauges.</li>
+					<li>Organize and specialize early. Make sure people have ownership over specific parts.</li>
+					<li>Nail down a full testing area early. Testing in cold, muddy water in the middle of December was not a good idea.</li>
+				</ol>
+			</div>
 		</div>
 	</div>
 </section>
